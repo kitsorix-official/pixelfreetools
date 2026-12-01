@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found (404) — PixelFreeTools"
+  description="The requested pixel art page could not be found. Return to the flagship pixel art scaler or browse the full directory."
+  canonicalPath="/404/"
+  noindex={true}
+>
+  <div class="mx-auto max-w-2xl px-4 py-20 text-center">
+    <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">Error 404</span>
+    <h1 class="mt-3 text-4xl font-extrabold text-white">Pixel Coordinate Out of Bounds</h1>
+    <p class="mt-4 text-base text-slate-400">
+      This URL does not exist on PixelFreeTools. Jump back to the main scaler or browse our full directory of pixel art algorithms, resolutions, and guides.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a
+        href="/"
+        class="rounded-lg bg-cyan-500 px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-cyan-400 transition-colors"
+      >
+        Open Pixel Art Scaler
+      </a>
+      <a
+        href="/directory/"
+        class="rounded-lg border border-slate-700 bg-[#111827] px-5 py-2.5 text-sm font-semibold text-slate-200 hover:border-cyan-400 transition-colors"
+      >
+        Browse Directory
+      </a>
+    </div>
+  </div>
+</BaseLayout>

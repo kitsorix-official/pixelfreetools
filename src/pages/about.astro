@@ -1,0 +1,60 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { getHubById } from '@/lib/topic-helpers';
+import { breadcrumbSchema } from '@/lib/schema-ld';
+
+const meta = getHubById('about')!;
+const crumbs = [{ label: 'Pixel Art Scaler', href: '/' }, { label: 'About' }];
+---
+
+<BaseLayout title={meta.title} description={meta.description} canonicalPath="/about/">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema(crumbs))} />
+  </Fragment>
+
+  <article class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12 space-y-6">
+    <Breadcrumbs items={crumbs} />
+
+    <header class="border-b border-slate-800 pb-6">
+      <span class="font-mono text-xs uppercase tracking-wider text-cyan-400">Engineering &amp; Mission</span>
+      <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        {meta.h1}
+      </h1>
+    </header>
+
+    <section class="rounded-xl border border-cyan-500/30 bg-[#111827] p-6">
+      <h2 class="font-mono text-xs uppercase tracking-wider text-cyan-400">Direct Summary</h2>
+      <p class="mt-2 text-base leading-relaxed text-slate-100">
+        PixelFreeTools is an independent, browser-native pixel art engineering workbench and technical reference library. Every scaling algorithm runs locally in pure TypeScript over 32-bit RGBA pixel buffers with zero external image-processing dependencies and zero server uploads.
+      </p>
+    </section>
+
+    <div class="space-y-5 text-slate-300 leading-relaxed text-[15px]">
+      <h2 class="text-xl font-bold text-white pt-2">Why We Built a Deterministic Pixel Studio</h2>
+      <p>
+        Artists, 2D game developers, and retro preservationists frequently run into blurry scaling artifacts when preparing small sprites for modern high-DPI monitors, digital storefronts, or 300 DPI print layouts. Generic web resizers hide their resampling math behind server queues or apply smooth bilinear filters that destroy crisp pixel clusters.
+      </p>
+      <p>
+        PixelFreeTools executes Nearest-Neighbor, Scale2x (EPX), Scale3x, and Eagle 2x deterministically on your own hardware inside a dedicated Web Worker thread. You keep complete control over exact integer multipliers, alpha-zero transparency boundaries, and lossless PNG or WebP output.
+      </p>
+
+      <h2 class="text-xl font-bold text-white pt-4">Core Architecture Principles</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong class="text-white">Zero Third-Party Image Libraries:</strong> All pixel expansion routines operate directly on `ImageData` and `Uint32Array` buffers.</li>
+        <li><strong class="text-white">Bit-Exact RGBA &amp; Alpha Safety:</strong> Transparent pixels (`alpha = 0`) never bleed dark halos onto neighboring opaque sprite outlines.</li>
+        <li><strong class="text-white">Authoritative Technical Documentation:</strong> Every resolution, algorithm, image format, and rendering term in our <a href="/directory/" class="text-cyan-300 hover:underline">Pixel Art Directory</a> includes exact math and verifiable rules.</li>
+        <li><strong class="text-white">Instant Local Export:</strong> Save lossless PNGs, WebPs, or copy directly to your clipboard without waiting on uploads.</li>
+      </ul>
+
+      <div class="pt-4">
+        <a
+          href="/"
+          class="inline-flex items-center rounded-lg bg-cyan-500 px-4 py-2 text-sm font-bold text-slate-950 hover:bg-cyan-400 transition-colors"
+        >
+          Launch Pixel Art Scaler →
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

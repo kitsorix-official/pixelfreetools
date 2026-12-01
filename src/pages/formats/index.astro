@@ -1,0 +1,116 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import { getHubById } from '@/lib/topic-helpers';
+import { breadcrumbSchema, collectionPageSchema } from '@/lib/schema-ld';
+
+const hub = getHubById('formats')!;
+const entries = await getCollection('formats');
+const crumbs = [{ label: 'Pixel Art Scaler', href: '/' }, { label: 'Formats' }];
+---
+
+<BaseLayout title={hub.title} description={hub.description} canonicalPath="/formats/">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema(crumbs))} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(
+        collectionPageSchema({
+          name: hub.h1,
+          description: hub.description,
+          url: '/formats/',
+          items: entries.map((e) => ({ name: e.data.h1, url: `/formats/${e.id}/` })),
+        })
+      )}
+    />
+  </Fragment>
+
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <Breadcrumbs items={crumbs} />
+
+    <header class="border-b border-slate-800 pb-6">
+      <span class="font-mono text-xs uppercase tracking-wider text-emerald-400">
+        Formats Hub · {entries.length} Raster &amp; Export Comparisons
+      </span>
+      <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        {hub.h1}
+      </h1>
+    </header>
+
+    <section class="mt-6 rounded-xl border border-cyan-500/30 bg-[#111827] p-6">
+      <h2 class="font-mono text-xs uppercase tracking-wider text-cyan-400">Direct Answer</h2>
+      <p class="mt-2 text-base leading-relaxed text-slate-100">
+        Pixel art requires lossless raster formats such as PNG-24/32, PNG-8, or lossless WebP so every sharp pixel edge and palette entry survives export intact. Lossy compression like JPEG introduces 8×8 block ringing and color smudge, while GIF caps palettes to 256 colors and 1-bit transparency.
+      </p>
+    </section>
+
+    <AdSlot id="hub-formats-top" variant="leaderboard" />
+
+    <div class="mt-6 overflow-x-auto rounded-xl border border-slate-800 bg-[#111827]">
+      <table class="w-full text-left text-sm">
+        <thead class="border-b border-slate-800 bg-[#0B0F17] font-mono text-xs uppercase text-slate-400">
+          <tr>
+            <th class="px-4 py-3">Format Guide</th>
+            <th class="px-4 py-3">Extension</th>
+            <th class="px-4 py-3">Compression</th>
+            <th class="px-4 py-3">Alpha Support</th>
+            <th class="px-4 py-3">Pixel Art Safe?</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800">
+          {
+            entries.map((entry) => (
+              <tr class="hover:bg-slate-800/30">
+                <td class="px-4 py-3 font-semibold text-white">
+                  <a href={`/formats/${entry.id}/`} class="text-cyan-300 hover:underline">
+                    {entry.data.h1}
+                  </a>
+                </td>
+                <td class="px-4 py-3 font-mono text-xs text-slate-300">{entry.data.extension}</td>
+                <td class="px-4 py-3 font-mono text-xs capitalize text-slate-300">{entry.data.compressionType}</td>
+                <td class="px-4 py-3 text-slate-300">{entry.data.supportsAlpha}</td>
+                <td class="px-4 py-3 font-mono text-xs">
+                  {entry.data.recommendedForPixelArt ? (
+                    <span class="text-emerald-400 font-bold">Recommended</span>
+                  ) : (
+                    <span class="text-rose-400">Use with caution / Avoid</span>
+                  )}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        entries.map((entry) => (
+          <a
+            href={`/formats/${entry.id}/`}
+            class="flex flex-col justify-between rounded-xl border border-slate-800 bg-[#111827] p-5 hover:border-cyan-400/60 transition-colors"
+          >
+            <div>
+              <span class="font-mono text-[11px] uppercase text-cyan-400">{entry.data.extension}</span>
+              <h2 class="mt-1.5 text-lg font-bold text-white">{entry.data.h1}</h2>
+              <p class="mt-2 text-sm text-slate-400 line-clamp-3">{entry.data.directAnswer}</p>
+            </div>
+            <span class="mt-4 text-xs font-semibold text-emerald-400">Read format analysis →</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 rounded-xl border border-slate-800 bg-[#111827] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h2 class="text-lg font-bold text-white">Export Lossless PNG &amp; WebP Directly</h2>
+        <p class="text-sm text-slate-400">Upscale your sprite in our pixel art scaler and download clean lossless PNG or WebP files.</p>
+      </div>
+      <a href="/" class="shrink-0 rounded-lg bg-cyan-500 px-4 py-2 text-sm font-bold text-slate-950 hover:bg-cyan-400">
+        Open pixel art scaler →
+      </a>
+    </div>
+  </div>
+</BaseLayout>

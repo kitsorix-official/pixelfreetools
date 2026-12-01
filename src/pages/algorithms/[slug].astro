@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from 'astro:content';
+import SpokeLayout from '@/components/SpokeLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('algorithms');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const ctaHref = d.toolAlgoParam ? `/?algo=${d.toolAlgoParam}` : '/';
+const ctaLabel = d.toolAlgoParam ? `Try ${d.h1} in Scaler` : 'Open Pixel Art Scaler';
+---
+
+<SpokeLayout
+  title={d.title}
+  h1={d.h1}
+  description={d.description}
+  primaryKeyword={d.primaryKeyword}
+  directAnswer={d.directAnswer}
+  keyTakeaways={d.keyTakeaways}
+  hubName="Algorithms"
+  hubUrl="/algorithms/"
+  currentUrl={`/algorithms/${entry.id}/`}
+  diagramType={d.diagramType}
+  diagramCaption={`${d.h1} pixel-grid behavior diagram`}
+  relatedSlugs={d.relatedSlugs}
+  faqs={d.faqs}
+  updatedAt={d.updatedAt}
+  ctaHref={ctaHref}
+  ctaLabel={ctaLabel}
+>
+  <div slot="specs" class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="rounded-xl border border-slate-800 bg-[#111827] p-4">
+      <div class="font-mono text-[11px] uppercase text-slate-500">Scale Factors</div>
+      <div class="mt-1 font-mono text-sm font-bold text-white">{d.scaleFactors}</div>
+    </div>
+    <div class="rounded-xl border border-slate-800 bg-[#111827] p-4">
+      <div class="font-mono text-[11px] uppercase text-slate-500">Palette Preserved</div>
+      <div class:list={['mt-1 font-mono text-sm font-bold', d.preservesOriginalPalette ? 'text-emerald-400' : 'text-rose-400']}>
+        {d.preservesOriginalPalette ? 'Yes (Exact)' : 'No (Blended)'}
+      </div>
+    </div>
+    <div class="rounded-xl border border-slate-800 bg-[#111827] p-4">
+      <div class="font-mono text-[11px] uppercase text-slate-500">New Colors</div>
+      <div class:list={['mt-1 font-mono text-sm font-bold', d.introducesNewColors ? 'text-rose-400' : 'text-emerald-400']}>
+        {d.introducesNewColors ? 'Introduces intermediates' : 'Zero new colors'}
+      </div>
+    </div>
+    <div class="rounded-xl border border-slate-800 bg-[#111827] p-4">
+      <div class="font-mono text-[11px] uppercase text-slate-500">Time Complexity</div>
+      <div class="mt-1 font-mono text-sm font-bold text-cyan-300">{d.complexity}</div>
+    </div>
+  </div>
+
+  <Content />
+</SpokeLayout>

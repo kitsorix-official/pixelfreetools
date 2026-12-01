@@ -1,0 +1,114 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import { getHubById } from '@/lib/topic-helpers';
+import { breadcrumbSchema, collectionPageSchema } from '@/lib/schema-ld';
+
+const hub = getHubById('algorithms')!;
+const entries = await getCollection('algorithms');
+const crumbs = [{ label: 'Pixel Art Scaler', href: '/' }, { label: 'Algorithms' }];
+---
+
+<BaseLayout title={hub.title} description={hub.description} canonicalPath="/algorithms/">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema(crumbs))} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(
+        collectionPageSchema({
+          name: hub.h1,
+          description: hub.description,
+          url: '/algorithms/',
+          items: entries.map((e) => ({ name: e.data.h1, url: `/algorithms/${e.id}/` })),
+        })
+      )}
+    />
+  </Fragment>
+
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <Breadcrumbs items={crumbs} />
+
+    <header class="border-b border-slate-800 pb-6">
+      <span class="font-mono text-xs uppercase tracking-wider text-cyan-400">
+        Algorithms Hub · {entries.length} Technical Specifications
+      </span>
+      <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        {hub.h1}
+      </h1>
+    </header>
+
+    <section class="mt-6 rounded-xl border border-cyan-500/30 bg-[#111827] p-6">
+      <h2 class="font-mono text-xs uppercase tracking-wider text-cyan-400">Direct Answer</h2>
+      <p class="mt-2 text-base leading-relaxed text-slate-100">
+        Pixel art scaling algorithms fall into two classes: grid-preserving replication (Nearest-Neighbor) and edge-aware pattern expansion (Scale2x/EPX, Scale3x, Eagle 2x). Unlike bilinear or bicubic filters that blur hard edges into thousands of unintended intermediate colors, pixel-art algorithms copy exact source colors to maintain zero palette drift.
+      </p>
+    </section>
+
+    <AdSlot id="hub-algorithms-top" variant="leaderboard" />
+
+    <div class="mt-6 overflow-x-auto rounded-xl border border-slate-800 bg-[#111827]">
+      <table class="w-full text-left text-sm">
+        <thead class="border-b border-slate-800 bg-[#0B0F17] font-mono text-xs uppercase text-slate-400">
+          <tr>
+            <th class="px-4 py-3">Topic</th>
+            <th class="px-4 py-3">Scale Factors</th>
+            <th class="px-4 py-3">Palette Locked</th>
+            <th class="px-4 py-3">Best Use Case</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800">
+          {
+            entries.map((entry) => (
+              <tr class="hover:bg-slate-800/30">
+                <td class="px-4 py-3 font-semibold text-white">
+                  <a href={`/algorithms/${entry.id}/`} class="text-cyan-300 hover:underline">
+                    {entry.data.h1}
+                  </a>
+                </td>
+                <td class="px-4 py-3 font-mono text-xs text-slate-300">{entry.data.scaleFactors}</td>
+                <td class="px-4 py-3 font-mono text-xs">
+                  {entry.data.preservesOriginalPalette ? (
+                    <span class="text-emerald-400">Yes (0 new colors)</span>
+                  ) : (
+                    <span class="text-rose-400">No (Blends colors)</span>
+                  )}
+                </td>
+                <td class="px-4 py-3 text-slate-300">{entry.data.bestFor}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        entries.map((entry) => (
+          <a
+            href={`/algorithms/${entry.id}/`}
+            class="flex flex-col justify-between rounded-xl border border-slate-800 bg-[#111827] p-5 hover:border-cyan-400/60 transition-colors"
+          >
+            <div>
+              <span class="font-mono text-[11px] uppercase text-cyan-400">{entry.data.intent}</span>
+              <h2 class="mt-1.5 text-lg font-bold text-white">{entry.data.h1}</h2>
+              <p class="mt-2 text-sm text-slate-400 line-clamp-3">{entry.data.directAnswer}</p>
+            </div>
+            <span class="mt-4 text-xs font-semibold text-emerald-400">Read algorithm breakdown →</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 rounded-xl border border-slate-800 bg-[#111827] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h2 class="text-lg font-bold text-white">Test Nearest-Neighbor, Scale2x, Scale3x &amp; Eagle 2x Live</h2>
+        <p class="text-sm text-slate-400">Compare every scaling algorithm side-by-side in our browser-native pixel art scaler.</p>
+      </div>
+      <a href="/" class="shrink-0 rounded-lg bg-cyan-500 px-4 py-2 text-sm font-bold text-slate-950 hover:bg-cyan-400">
+        Open pixel art scaler →
+      </a>
+    </div>
+  </div>
+</BaseLayout>

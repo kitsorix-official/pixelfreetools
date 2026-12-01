@@ -1,0 +1,106 @@
+---
+import { getCollection, render } from 'astro:content';
+import SpokeLayout from '@/components/SpokeLayout.astro';
+import { computeIntegerFits } from '@/lib/resolution-math';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('resolutions');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const integerFits = computeIntegerFits(d.width, d.height);
+const totalPixels = d.width * d.height;
+const deepLink = `/?w=${d.width}&h=${d.height}&scale=${d.defaultScale}&algo=nearest`;
+---
+
+<SpokeLayout
+  title={d.title}
+  h1={d.h1}
+  description={d.description}
+  primaryKeyword={d.primaryKeyword}
+  directAnswer={d.directAnswer}
+  keyTakeaways={d.keyTakeaways}
+  hubName="Resolutions"
+  hubUrl="/resolutions/"
+  currentUrl={`/resolutions/${entry.id}/`}
+  diagramType={d.diagramType}
+  diagramCaption={`${d.width}×${d.height} integer scaling alignment into 1080p and 4K displays`}
+  relatedSlugs={d.relatedSlugs}
+  faqs={d.faqs}
+  updatedAt={d.updatedAt}
+  ctaHref={deepLink}
+  ctaLabel={`Scale ${d.width}×${d.height} at ${d.defaultScale}× in Tool`}
+>
+  <div slot="specs" class="mt-6 space-y-5">
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-xl border border-slate-800 bg-[#111827] p-4">
+        <div class="font-mono text-[11px] uppercase text-slate-500">Native Dimensions</div>
+        <div class="mt-1 font-mono text-sm font-bold text-white">{d.width} × {d.height} px</div>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-[#111827] p-4">
+        <div class="font-mono text-[11px] uppercase text-slate-500">Aspect Ratio</div>
+        <div class="mt-1 font-mono text-sm font-bold text-cyan-300">{d.aspectRatio}</div>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-[#111827] p-4">
+        <div class="font-mono text-[11px] uppercase text-slate-500">Total Native Pixels</div>
+        <div class="mt-1 font-mono text-sm font-bold text-emerald-400">{totalPixels.toLocaleString('en-US')} px</div>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-[#111827] p-4">
+        <div class="font-mono text-[11px] uppercase text-slate-500">Tile Grid Structure</div>
+        <div class="mt-1 text-xs font-semibold text-slate-200">{d.tileBreakdown}</div>
+      </div>
+    </div>
+
+    <!-- Exact Integer Multipliers Table -->
+    <div class="overflow-x-auto rounded-xl border border-slate-800 bg-[#111827]">
+      <div class="flex items-center justify-between border-b border-slate-800 bg-[#0B0F17] px-4 py-3">
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400">
+          Exact Integer Scaling Multipliers for {d.width}×{d.height}
+        </h2>
+        <a href={deepLink} class="font-mono text-xs text-emerald-400 hover:underline">
+          Open {d.width}×{d.height} Preset →
+        </a>
+      </div>
+      <table class="w-full text-left text-sm">
+        <thead class="border-b border-slate-800 bg-[#0B0F17]/60 font-mono text-xs uppercase text-slate-400">
+          <tr>
+            <th class="px-4 py-2.5">Target Display</th>
+            <th class="px-4 py-2.5">Max Integer Scale</th>
+            <th class="px-4 py-2.5">Scaled Output</th>
+            <th class="px-4 py-2.5">Remainder / Letterbox</th>
+            <th class="px-4 py-2.5">Display Fill</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800">
+          {
+            integerFits.map((fit) => (
+              <tr>
+                <td class="px-4 py-2.5 font-medium text-white">
+                  {fit.targetName} <span class="font-mono text-xs text-slate-500">({fit.targetWidth}×{fit.targetHeight})</span>
+                </td>
+                <td class="px-4 py-2.5 font-mono font-bold text-cyan-300">{fit.maxIntegerScale}×</td>
+                <td class="px-4 py-2.5 font-mono text-slate-200">{fit.scaledWidth}×{fit.scaledHeight}</td>
+                <td class="px-4 py-2.5 font-mono text-xs">
+                  {fit.exactFit ? (
+                    <span class="text-emerald-400 font-bold">0px × 0px (Exact 100% Fit)</span>
+                  ) : (
+                    <span class="text-slate-400">{fit.remainderX}px H / {fit.remainderY}px V</span>
+                  )}
+                </td>
+                <td class="px-4 py-2.5 font-mono text-xs text-slate-300">{fit.fillPercent}%</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <Content />
+</SpokeLayout>

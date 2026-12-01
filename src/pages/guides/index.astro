@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import { getHubById } from '@/lib/topic-helpers';
+import { breadcrumbSchema, collectionPageSchema } from '@/lib/schema-ld';
+
+const hub = getHubById('guides')!;
+const entries = await getCollection('guides');
+const crumbs = [{ label: 'Pixel Art Scaler', href: '/' }, { label: 'Guides' }];
+---
+
+<BaseLayout title={hub.title} description={hub.description} canonicalPath="/guides/">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema(crumbs))} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(
+        collectionPageSchema({
+          name: hub.h1,
+          description: hub.description,
+          url: '/guides/',
+          items: entries.map((e) => ({ name: e.data.h1, url: `/guides/${e.id}/` })),
+        })
+      )}
+    />
+  </Fragment>
+
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <Breadcrumbs items={crumbs} />
+
+    <header class="border-b border-slate-800 pb-6">
+      <span class="font-mono text-xs uppercase tracking-wider text-cyan-400">
+        Guides Hub · {entries.length} Actionable Workflows
+      </span>
+      <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        {hub.h1}
+      </h1>
+    </header>
+
+    <section class="mt-6 rounded-xl border border-cyan-500/30 bg-[#111827] p-6">
+      <h2 class="font-mono text-xs uppercase tracking-wider text-cyan-400">Direct Answer</h2>
+      <p class="mt-2 text-base leading-relaxed text-slate-100">
+        Solving real-world pixel art production issues requires matching integer math with clean engine import settings, alpha-safe edge padding, and lossless delivery formats. Follow these step-by-step guides to eliminate blurry resizing, dark alpha halos, tilemap seams, and recompression damage.
+      </p>
+    </section>
+
+    <AdSlot id="hub-guides-top" variant="leaderboard" />
+
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {
+        entries.map((entry) => (
+          <a
+            href={`/guides/${entry.id}/`}
+            class="flex flex-col justify-between rounded-xl border border-slate-800 bg-[#111827] p-5 hover:border-cyan-400/60 transition-colors"
+          >
+            <div>
+              <div class="flex items-center justify-between font-mono text-[11px]">
+                <span class="text-emerald-400 uppercase">{entry.data.difficulty}</span>
+                <span class="text-slate-500">{entry.data.estimatedReadTime}</span>
+              </div>
+              <h2 class="mt-2 text-lg font-bold text-white">{entry.data.h1}</h2>
+              <p class="mt-2 text-sm text-slate-400">{entry.data.directAnswer}</p>
+            </div>
+            <span class="mt-4 text-xs font-semibold text-cyan-400">Follow step-by-step guide →</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 rounded-xl border border-slate-800 bg-[#111827] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h2 class="text-lg font-bold text-white">Fix Blurry Sprites in Seconds</h2>
+        <p class="text-sm text-slate-400">Put these workflows into practice using our local, lossless pixel art scaler.</p>
+      </div>
+      <a href="/" class="shrink-0 rounded-lg bg-cyan-500 px-4 py-2 text-sm font-bold text-slate-950 hover:bg-cyan-400">
+        Open pixel art scaler →
+      </a>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,570 @@
+{
+  "site": {
+    "name": "PixelFreeTools",
+    "domain": "https://pixelfreetools.top",
+    "coreTopic": "pixel art",
+    "flagshipKeyword": "pixel art scaler"
+  },
+  "hubs": [
+    {
+      "id": "home",
+      "url": "/",
+      "title": "Pixel Art Scaler — Free Online Integer & Pixel-Perfect Upscaler | PixelFreeTools",
+      "h1": "Pixel Art Scaler",
+      "primaryKeyword": "pixel art scaler",
+      "intent": "tool",
+      "description": "Free online pixel art scaler running 100% in your browser. Upscale sprites cleanly with Nearest-Neighbor, Scale2x (EPX), Scale3x, and Eagle 2x with zero blur."
+    },
+    {
+      "id": "directory",
+      "url": "/directory/",
+      "title": "Pixel Art Directory — Algorithms, Resolutions, Formats, Guides & Glossary",
+      "h1": "Pixel Art Knowledge Directory",
+      "primaryKeyword": "pixel art directory",
+      "intent": "directory",
+      "description": "Complete filterable directory of pixel art scaling algorithms, integer sprite resolutions, lossless image formats, technical glossary terms, and workflow guides."
+    },
+    {
+      "id": "algorithms",
+      "url": "/algorithms/",
+      "title": "Pixel Art Scaling Algorithms — Nearest-Neighbor, Scale2x, Scale3x & Eagle",
+      "h1": "Pixel Art Scaling Algorithms",
+      "primaryKeyword": "pixel art scaling algorithms",
+      "intent": "hub",
+      "description": "Compare Nearest-Neighbor, Scale2x (EPX), Scale3x, Eagle 2x, Bilinear, and Bicubic resampling math to choose the right pixel scaling method."
+    },
+    {
+      "id": "resolutions",
+      "url": "/resolutions/",
+      "title": "Pixel Art Resolutions & Integer Scaling Reference Guide",
+      "h1": "Pixel Art Resolutions & Integer Scaling",
+      "primaryKeyword": "pixel art resolutions and integer scaling",
+      "intent": "hub",
+      "description": "Technical reference for classic sprite and retro canvas sizes from 8x8 to 640x360 with exact integer multipliers to 720p, 1080p, 1440p, and 4K displays."
+    },
+    {
+      "id": "glossary",
+      "url": "/glossary/",
+      "title": "Pixel Art Glossary — Technical Rendering, Scaling & Palette Terms",
+      "h1": "Pixel Art Glossary",
+      "primaryKeyword": "pixel art glossary",
+      "intent": "hub",
+      "description": "Authoritative definitions for integer scaling, sub-pixel shimmer, alpha premultiplication, dithering, texel snapping, banding, and sprite sheet padding."
+    },
+    {
+      "id": "formats",
+      "url": "/formats/",
+      "title": "Pixel Art Image Formats — PNG-8, PNG-24, Lossless WebP, GIF & BMP",
+      "h1": "Pixel Art Image Formats",
+      "primaryKeyword": "pixel art image formats",
+      "intent": "hub",
+      "description": "Technical comparison of lossless and lossy raster formats for pixel art sprites, UI tiles, and scaled exports without compression artifacts."
+    },
+    {
+      "id": "guides",
+      "url": "/guides/",
+      "title": "Pixel Art Workflow Guides — Fixing Blur, Halos, Seams & Print Exports",
+      "h1": "Pixel Art Workflow Guides",
+      "primaryKeyword": "pixel art workflow guides",
+      "intent": "hub",
+      "description": "Step-by-step engineering guides for fixing blurry sprite scaling, preventing transparent alpha halos, eliminating tilemap seams, and preparing print exports."
+    },
+    {
+      "id": "about",
+      "url": "/about/",
+      "title": "About PixelFreeTools — Client-Side Pixel Scaling Engineering",
+      "h1": "About PixelFreeTools",
+      "primaryKeyword": "about pixelfreetools",
+      "intent": "trust",
+      "description": "Learn how PixelFreeTools delivers deterministic, pure TypeScript pixel scaling directly inside your browser with zero external image dependencies."
+    },
+    {
+      "id": "privacy",
+      "url": "/privacy/",
+      "title": "Privacy Policy — Zero-Upload Local Pixel Processing | PixelFreeTools",
+      "h1": "Privacy & Client-Side Processing Policy",
+      "primaryKeyword": "pixelfreetools privacy and client-side processing",
+      "intent": "trust",
+      "description": "Your sprites never leave your device. Read how PixelFreeTools processes images locally in browser memory and handles essential preferences and ad containers."
+    }
+  ],
+  "spokes": [
+    {
+      "hub": "algorithms",
+      "slug": "nearest-neighbor",
+      "url": "/algorithms/nearest-neighbor/",
+      "primaryKeyword": "nearest neighbor pixel scaling",
+      "title": "Nearest-Neighbor Pixel Scaling — Exact Math, Pros & When to Use It",
+      "h1": "Nearest-Neighbor Pixel Scaling",
+      "intent": "reference"
+    },
+    {
+      "hub": "algorithms",
+      "slug": "scale2x-epx",
+      "url": "/algorithms/scale2x-epx/",
+      "primaryKeyword": "scale2x epx algorithm",
+      "title": "Scale2x (EPX) Algorithm — Edge-Aware 2x Pixel Expansion Explained",
+      "h1": "Scale2x (EPX) Algorithm",
+      "intent": "reference"
+    },
+    {
+      "hub": "algorithms",
+      "slug": "scale3x",
+      "url": "/algorithms/scale3x/",
+      "primaryKeyword": "scale3x pixel scaling",
+      "title": "Scale3x Pixel Scaling — 3x3 Neighborhood Rules & Diagonal Smoothing",
+      "h1": "Scale3x Pixel Scaling",
+      "intent": "reference"
+    },
+    {
+      "hub": "algorithms",
+      "slug": "eagle-2x",
+      "url": "/algorithms/eagle-2x/",
+      "primaryKeyword": "eagle 2x pixel algorithm",
+      "title": "Eagle 2x Pixel Algorithm — Corner-Neighbor Rules vs Scale2x",
+      "h1": "Eagle 2x Pixel Algorithm",
+      "intent": "reference"
+    },
+    {
+      "hub": "algorithms",
+      "slug": "bilinear-vs-nearest-neighbor",
+      "url": "/algorithms/bilinear-vs-nearest-neighbor/",
+      "primaryKeyword": "bilinear vs nearest neighbor pixel art",
+      "title": "Bilinear vs. Nearest-Neighbor for Pixel Art — Why Smooth Filters Blur",
+      "h1": "Bilinear vs. Nearest-Neighbor for Pixel Art",
+      "intent": "comparison"
+    },
+    {
+      "hub": "algorithms",
+      "slug": "bicubic-blur-mechanics",
+      "url": "/algorithms/bicubic-blur-mechanics/",
+      "primaryKeyword": "bicubic interpolation blur pixel art",
+      "title": "Bicubic Interpolation Blur Mechanics on Hard-Edge Pixel Art",
+      "h1": "Bicubic Interpolation Blur Mechanics",
+      "intent": "informational"
+    },
+    {
+      "hub": "algorithms",
+      "slug": "integer-vs-fractional-scaling",
+      "url": "/algorithms/integer-vs-fractional-scaling/",
+      "primaryKeyword": "integer vs fractional pixel scaling",
+      "title": "Integer vs. Fractional Pixel Scaling — Preventing Uneven Texel Grids",
+      "h1": "Integer vs. Fractional Pixel Scaling",
+      "intent": "comparison"
+    },
+    {
+      "hub": "algorithms",
+      "slug": "edge-preserving-smoothing",
+      "url": "/algorithms/edge-preserving-smoothing/",
+      "primaryKeyword": "edge preserving pixel smoothing",
+      "title": "Edge-Preserving Pixel Smoothing — How EPX, Scale3x & Eagle Work",
+      "h1": "Edge-Preserving Pixel Smoothing",
+      "intent": "informational"
+    },
+    {
+      "hub": "resolutions",
+      "slug": "8x8",
+      "url": "/resolutions/8x8/",
+      "primaryKeyword": "8x8 pixel art resolution",
+      "title": "8x8 Pixel Art Resolution — Micro-Tiles, Fonts & Integer Multipliers",
+      "h1": "8x8 Pixel Art Resolution",
+      "intent": "reference"
+    },
+    {
+      "hub": "resolutions",
+      "slug": "16x16",
+      "url": "/resolutions/16x16/",
+      "primaryKeyword": "16x16 sprite resolution",
+      "title": "16x16 Sprite Resolution — Tile Grids, Character Icons & 4K Scaling",
+      "h1": "16x16 Sprite Resolution",
+      "intent": "reference"
+    },
+    {
+      "hub": "resolutions",
+      "slug": "24x24",
+      "url": "/resolutions/24x24/",
+      "primaryKeyword": "24x24 character sprite size",
+      "title": "24x24 Character Sprite Size — Proportions & Clean Display Multipliers",
+      "h1": "24x24 Character Sprite Size",
+      "intent": "reference"
+    },
+    {
+      "hub": "resolutions",
+      "slug": "32x32",
+      "url": "/resolutions/32x32/",
+      "primaryKeyword": "32x32 pixel art canvas",
+      "title": "32x32 Pixel Art Canvas — Standard Game Sprites & Integer Upscaling",
+      "h1": "32x32 Pixel Art Canvas",
+      "intent": "reference"
+    },
+    {
+      "hub": "resolutions",
+      "slug": "48x48",
+      "url": "/resolutions/48x48/",
+      "primaryKeyword": "48x48 pixel sprite dimensions",
+      "title": "48x48 Pixel Sprite Dimensions — Detailed Portraits & UI Icon Scaling",
+      "h1": "48x48 Pixel Sprite Dimensions",
+      "intent": "reference"
+    },
+    {
+      "hub": "resolutions",
+      "slug": "64x64",
+      "url": "/resolutions/64x64/",
+      "primaryKeyword": "64x64 pixel art resolution",
+      "title": "64x64 Pixel Art Resolution — Boss Sprites, Avatars & Clean Multipliers",
+      "h1": "64x64 Pixel Art Resolution",
+      "intent": "reference"
+    },
+    {
+      "hub": "resolutions",
+      "slug": "128x128",
+      "url": "/resolutions/128x128/",
+      "primaryKeyword": "128x128 pixel art size",
+      "title": "128x128 Pixel Art Size — High-Detail Tiles, Portraits & Print Math",
+      "h1": "128x128 Pixel Art Size",
+      "intent": "reference"
+    },
+    {
+      "hub": "resolutions",
+      "slug": "256x256",
+      "url": "/resolutions/256x256/",
+      "primaryKeyword": "256x256 tileset and portrait canvas",
+      "title": "256x256 Tileset & Portrait Canvas — Atlas Packing & Display Scaling",
+      "h1": "256x256 Tileset and Portrait Canvas",
+      "intent": "reference"
+    },
+    {
+      "hub": "resolutions",
+      "slug": "160x144",
+      "url": "/resolutions/160x144/",
+      "primaryKeyword": "160x144 handheld viewport resolution",
+      "title": "160x144 Handheld Viewport Resolution — 10:9 Ratio & Integer Fit",
+      "h1": "160x144 Handheld Viewport Resolution",
+      "intent": "reference"
+    },
+    {
+      "hub": "resolutions",
+      "slug": "256x224",
+      "url": "/resolutions/256x224/",
+      "primaryKeyword": "256x224 retro console resolution",
+      "title": "256x224 Retro Console Resolution — 8:7 Grid & Modern 1080p/4K Math",
+      "h1": "256x224 Retro Console Resolution",
+      "intent": "reference"
+    },
+    {
+      "hub": "resolutions",
+      "slug": "320x180",
+      "url": "/resolutions/320x180/",
+      "primaryKeyword": "320x180 widescreen pixel art resolution",
+      "title": "320x180 Widescreen Pixel Art Resolution — Exact 4x, 6x, 8x & 12x Fit",
+      "h1": "320x180 Widescreen Pixel Art Resolution",
+      "intent": "reference"
+    },
+    {
+      "hub": "resolutions",
+      "slug": "320x240",
+      "url": "/resolutions/320x240/",
+      "primaryKeyword": "320x240 classic 4:3 pixel canvas",
+      "title": "320x240 Classic 4:3 Pixel Canvas — Letterboxing & Integer Multipliers",
+      "h1": "320x240 Classic 4:3 Pixel Canvas",
+      "intent": "reference"
+    },
+    {
+      "hub": "resolutions",
+      "slug": "480x270",
+      "url": "/resolutions/480x270/",
+      "primaryKeyword": "480x270 hd integer pixel resolution",
+      "title": "480x270 HD Integer Pixel Resolution — 4x to 1080p & 8x to 4K Math",
+      "h1": "480x270 HD Integer Pixel Resolution",
+      "intent": "reference"
+    },
+    {
+      "hub": "resolutions",
+      "slug": "640x360",
+      "url": "/resolutions/640x360/",
+      "primaryKeyword": "640x360 high detail pixel canvas",
+      "title": "640x360 High-Detail Pixel Canvas — Perfect 2x, 3x, 4x & 6x Display Fit",
+      "h1": "640x360 High-Detail Pixel Canvas",
+      "intent": "reference"
+    },
+    {
+      "hub": "glossary",
+      "slug": "integer-scaling",
+      "url": "/glossary/integer-scaling/",
+      "primaryKeyword": "integer scaling",
+      "title": "Integer Scaling — Definition, Formula & Pixel-Perfect Display Rules",
+      "h1": "Integer Scaling",
+      "intent": "definition"
+    },
+    {
+      "hub": "glossary",
+      "slug": "sub-pixel-shimmer",
+      "url": "/glossary/sub-pixel-shimmer/",
+      "primaryKeyword": "sub-pixel shimmer",
+      "title": "Sub-Pixel Shimmer — Causes in Camera Motion & How to Eliminate It",
+      "h1": "Sub-Pixel Shimmer",
+      "intent": "definition"
+    },
+    {
+      "hub": "glossary",
+      "slug": "alpha-premultiplication",
+      "url": "/glossary/alpha-premultiplication/",
+      "primaryKeyword": "alpha premultiplication",
+      "title": "Alpha Premultiplication — Straight vs. Premultiplied RGBA Channels",
+      "h1": "Alpha Premultiplication",
+      "intent": "definition"
+    },
+    {
+      "hub": "glossary",
+      "slug": "color-quantization",
+      "url": "/glossary/color-quantization/",
+      "primaryKeyword": "color quantization",
+      "title": "Color Quantization — Reducing Bit Depth Without Muddy Pixel Sprites",
+      "h1": "Color Quantization",
+      "intent": "definition"
+    },
+    {
+      "hub": "glossary",
+      "slug": "indexed-palette",
+      "url": "/glossary/indexed-palette/",
+      "primaryKeyword": "indexed palette",
+      "title": "Indexed Palette — Color Lookup Tables (CLUT) & Palette Swapping",
+      "h1": "Indexed Palette",
+      "intent": "definition"
+    },
+    {
+      "hub": "glossary",
+      "slug": "dithering",
+      "url": "/glossary/dithering/",
+      "primaryKeyword": "dithering in pixel art",
+      "title": "Dithering in Pixel Art — Ordered Bayer Grids & Gradient Illusions",
+      "h1": "Dithering in Pixel Art",
+      "intent": "definition"
+    },
+    {
+      "hub": "glossary",
+      "slug": "sprite-sheet-padding",
+      "url": "/glossary/sprite-sheet-padding/",
+      "primaryKeyword": "sprite sheet padding",
+      "title": "Sprite Sheet Padding — Extrusion Borders & Texture Atlas Safety",
+      "h1": "Sprite Sheet Padding",
+      "intent": "definition"
+    },
+    {
+      "hub": "glossary",
+      "slug": "texel-snapping",
+      "url": "/glossary/texel-snapping/",
+      "primaryKeyword": "texel snapping",
+      "title": "Texel Snapping — Locking Camera & Sprite Coordinates to Grid Pixels",
+      "h1": "Texel Snapping",
+      "intent": "definition"
+    },
+    {
+      "hub": "glossary",
+      "slug": "anti-aliasing",
+      "url": "/glossary/anti-aliasing/",
+      "primaryKeyword": "anti-aliasing in pixel art",
+      "title": "Anti-Aliasing in Pixel Art — Manual Cluster AA vs. Automated Blur",
+      "h1": "Anti-Aliasing in Pixel Art",
+      "intent": "definition"
+    },
+    {
+      "hub": "glossary",
+      "slug": "banding",
+      "url": "/glossary/banding/",
+      "primaryKeyword": "pixel art banding",
+      "title": "Pixel Art Banding — Identifying & Fixing Pillow Shading Artifacts",
+      "h1": "Pixel Art Banding",
+      "intent": "definition"
+    },
+    {
+      "hub": "glossary",
+      "slug": "mixels",
+      "url": "/glossary/mixels/",
+      "primaryKeyword": "mixels",
+      "title": "Mixels — Mixed Pixel Resolutions & How Integer Scaling Prevents Them",
+      "h1": "Mixels",
+      "intent": "definition"
+    },
+    {
+      "hub": "glossary",
+      "slug": "pixel-aspect-ratio",
+      "url": "/glossary/pixel-aspect-ratio/",
+      "primaryKeyword": "pixel aspect ratio",
+      "title": "Pixel Aspect Ratio (PAR) — Square Pixels vs. Non-Square CRT Ratios",
+      "h1": "Pixel Aspect Ratio",
+      "intent": "definition"
+    },
+    {
+      "hub": "glossary",
+      "slug": "chroma-key-transparency",
+      "url": "/glossary/chroma-key-transparency/",
+      "primaryKeyword": "chroma key transparency",
+      "title": "Chroma Key Transparency vs. True Alpha Channels in Sprite Sheets",
+      "h1": "Chroma Key Transparency",
+      "intent": "definition"
+    },
+    {
+      "hub": "glossary",
+      "slug": "mipmapping",
+      "url": "/glossary/mipmapping/",
+      "primaryKeyword": "mipmapping",
+      "title": "Mipmapping — Why Texture Level-of-Detail Blurs Crisp Pixel Art",
+      "h1": "Mipmapping",
+      "intent": "definition"
+    },
+    {
+      "hub": "glossary",
+      "slug": "lossless-compression",
+      "url": "/glossary/lossless-compression/",
+      "primaryKeyword": "lossless image compression",
+      "title": "Lossless Image Compression — Bit-Exact Pixel Preservation Explained",
+      "h1": "Lossless Image Compression",
+      "intent": "definition"
+    },
+    {
+      "hub": "formats",
+      "slug": "png-8-vs-png-24",
+      "url": "/formats/png-8-vs-png-24/",
+      "primaryKeyword": "png-8 vs png-24 for pixel art",
+      "title": "PNG-8 vs. PNG-24/32 for Pixel Art — Indexed Palettes vs. Full Alpha",
+      "h1": "PNG-8 vs. PNG-24 for Pixel Art",
+      "intent": "comparison"
+    },
+    {
+      "hub": "formats",
+      "slug": "lossless-webp-vs-png",
+      "url": "/formats/lossless-webp-vs-png/",
+      "primaryKeyword": "lossless webp vs png",
+      "title": "Lossless WebP vs. PNG for Upscaled Sprites — File Size & Fidelity",
+      "h1": "Lossless WebP vs. PNG",
+      "intent": "comparison"
+    },
+    {
+      "hub": "formats",
+      "slug": "why-jpeg-ruins-pixel-art",
+      "url": "/formats/why-jpeg-ruins-pixel-art/",
+      "primaryKeyword": "why jpeg ruins pixel art",
+      "title": "Why JPEG Ruins Pixel Art — 8x8 DCT Blocks, Ringing & Chroma Subsampling",
+      "h1": "Why JPEG Ruins Pixel Art",
+      "intent": "informational"
+    },
+    {
+      "hub": "formats",
+      "slug": "indexed-gif-limits",
+      "url": "/formats/indexed-gif-limits/",
+      "primaryKeyword": "indexed gif color and alpha limits",
+      "title": "Indexed GIF Limits — 256-Color Caps & 1-Bit Binary Transparency",
+      "h1": "Indexed GIF Color and Alpha Limits",
+      "intent": "informational"
+    },
+    {
+      "hub": "formats",
+      "slug": "uncompressed-bmp",
+      "url": "/formats/uncompressed-bmp/",
+      "primaryKeyword": "uncompressed bmp for pixel sprites",
+      "title": "Uncompressed BMP for Pixel Sprites — Legacy Headers & When to Convert",
+      "h1": "Uncompressed BMP for Pixel Sprites",
+      "intent": "reference"
+    },
+    {
+      "hub": "formats",
+      "slug": "raster-scaling-vs-vector-tracing",
+      "url": "/formats/raster-scaling-vs-vector-tracing/",
+      "primaryKeyword": "raster scaling vs vector tracing",
+      "title": "Raster Scaling vs. Vector Tracing — Preserving Pixel Grids vs. Paths",
+      "h1": "Raster Scaling vs. Vector Tracing",
+      "intent": "comparison"
+    },
+    {
+      "hub": "guides",
+      "slug": "fix-blurry-pixel-art-resizing",
+      "url": "/guides/fix-blurry-pixel-art-resizing/",
+      "primaryKeyword": "how to fix blurry pixel art resizing",
+      "title": "How to Fix Blurry Pixel Art Resizing — Stop Interpolation Artifacts",
+      "h1": "How to Fix Blurry Pixel Art Resizing",
+      "intent": "how-to"
+    },
+    {
+      "hub": "guides",
+      "slug": "2d-game-engine-sprite-scaling",
+      "url": "/guides/2d-game-engine-sprite-scaling/",
+      "primaryKeyword": "2d game engine sprite scaling",
+      "title": "2D Game Engine Sprite Scaling — Point Filtering, Pixels Per Unit & Snap",
+      "h1": "2D Game Engine Sprite Scaling",
+      "intent": "how-to"
+    },
+    {
+      "hub": "guides",
+      "slug": "upscale-pixel-art-for-print",
+      "url": "/guides/upscale-pixel-art-for-print/",
+      "primaryKeyword": "upscaling pixel art for print and posters",
+      "title": "Upscaling Pixel Art for Print & Posters — 300 DPI Integer Math",
+      "h1": "Upscaling Pixel Art for Print and Posters",
+      "intent": "how-to"
+    },
+    {
+      "hub": "guides",
+      "slug": "prevent-dark-halos-transparent-sprites",
+      "url": "/guides/prevent-dark-halos-transparent-sprites/",
+      "primaryKeyword": "prevent dark halos on transparent sprites",
+      "title": "Prevent Dark Halos on Transparent Sprites — Clean Alpha Edges",
+      "h1": "Prevent Dark Halos on Transparent Sprites",
+      "intent": "how-to"
+    },
+    {
+      "hub": "guides",
+      "slug": "crisp-pixel-font-scaling",
+      "url": "/guides/crisp-pixel-font-scaling/",
+      "primaryKeyword": "crisp pixel font scaling",
+      "title": "Crisp Pixel Font Scaling — Base Sizes, Line Heights & UI Alignment",
+      "h1": "Crisp Pixel Font Scaling",
+      "intent": "how-to"
+    },
+    {
+      "hub": "guides",
+      "slug": "fix-tilemap-seams-and-bleeding",
+      "url": "/guides/fix-tilemap-seams-and-bleeding/",
+      "primaryKeyword": "fixing tilemap seams and texture bleeding",
+      "title": "Fixing Tilemap Seams & Texture Bleeding — Padding & UV Clamping",
+      "h1": "Fixing Tilemap Seams and Texture Bleeding",
+      "intent": "how-to"
+    },
+    {
+      "hub": "guides",
+      "slug": "pixel-art-social-avatar-sizing",
+      "url": "/guides/pixel-art-social-avatar-sizing/",
+      "primaryKeyword": "sizing pixel art avatars for social platforms",
+      "title": "Sizing Pixel Art Avatars for Social Platforms Without Recompression Blur",
+      "h1": "Sizing Pixel Art Avatars for Social Platforms",
+      "intent": "how-to"
+    },
+    {
+      "hub": "guides",
+      "slug": "preserve-color-palette-when-scaling",
+      "url": "/guides/preserve-color-palette-when-scaling/",
+      "primaryKeyword": "preserving exact color palette when scaling",
+      "title": "Preserving Exact Color Palettes When Scaling — Zero-Color-Drift Rules",
+      "h1": "Preserving Exact Color Palettes When Scaling",
+      "intent": "how-to"
+    },
+    {
+      "hub": "guides",
+      "slug": "downscale-artwork-to-pixel-grid",
+      "url": "/guides/downscale-artwork-to-pixel-grid/",
+      "primaryKeyword": "downscaling artwork to a clean pixel grid",
+      "title": "Downscaling Artwork to a Clean Pixel Grid — Recovering Native Pixels",
+      "h1": "Downscaling Artwork to a Clean Pixel Grid",
+      "intent": "how-to"
+    },
+    {
+      "hub": "guides",
+      "slug": "hard-edge-vs-diagonal-smoothing",
+      "url": "/guides/hard-edge-vs-diagonal-smoothing/",
+      "primaryKeyword": "hard edge scaling vs diagonal smoothing",
+      "title": "Hard-Edge Scaling vs. Diagonal Smoothing — Choosing Visual Style",
+      "h1": "Hard-Edge Scaling vs. Diagonal Smoothing",
+      "intent": "comparison"
+    }
+  ]
+}

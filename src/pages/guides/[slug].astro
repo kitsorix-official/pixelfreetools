@@ -1,0 +1,70 @@
+---
+import { getCollection, render } from 'astro:content';
+import SpokeLayout from '@/components/SpokeLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('guides');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+
+<SpokeLayout
+  title={d.title}
+  h1={d.h1}
+  description={d.description}
+  primaryKeyword={d.primaryKeyword}
+  directAnswer={d.directAnswer}
+  keyTakeaways={d.keyTakeaways}
+  hubName="Guides"
+  hubUrl="/guides/"
+  currentUrl={`/guides/${entry.id}/`}
+  diagramType={d.diagramType}
+  diagramCaption={`${d.h1} workflow diagram`}
+  relatedSlugs={d.relatedSlugs}
+  faqs={d.faqs}
+  updatedAt={d.updatedAt}
+  howToSteps={d.stepsSummary}
+>
+  <div slot="specs" class="mt-6 space-y-4">
+    <div class="grid gap-3 sm:grid-cols-2">
+      <div class="rounded-xl border border-slate-800 bg-[#111827] p-4">
+        <div class="font-mono text-[11px] uppercase text-slate-500">Skill Level</div>
+        <div class="mt-1 font-mono text-sm font-bold text-emerald-400">{d.difficulty}</div>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-[#111827] p-4">
+        <div class="font-mono text-[11px] uppercase text-slate-500">Estimated Read Time</div>
+        <div class="mt-1 font-mono text-sm font-bold text-cyan-300">{d.estimatedReadTime}</div>
+      </div>
+    </div>
+
+    <div class="rounded-xl border border-slate-800 bg-[#111827] p-5">
+      <h2 class="font-mono text-xs uppercase tracking-wider text-emerald-400 mb-3">
+        Action Checklist
+      </h2>
+      <ol class="space-y-2.5">
+        {
+          d.stepsSummary.map((step, i) => (
+            <li class="flex items-start gap-3 text-sm">
+              <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded bg-cyan-500/20 font-mono text-xs font-bold text-cyan-300">
+                {i + 1}
+              </span>
+              <div>
+                <span class="font-semibold text-white">{step.name}:</span>{' '}
+                <span class="text-slate-300">{step.text}</span>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+
+  <Content />
+</SpokeLayout>

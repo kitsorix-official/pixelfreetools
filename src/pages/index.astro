@@ -1,0 +1,308 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PixelScalerApp from '@/components/PixelScalerApp.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import { getHubById, getSpokesByHub } from '@/lib/topic-helpers';
+import { faqSchema, howToSchema, webAppSchema } from '@/lib/schema-ld';
+
+const homeMeta = getHubById('home')!;
+
+const homeHowToSteps = [
+  {
+    name: 'Load your sprite or pixel canvas',
+    text: 'Drop a PNG, lossless WebP, GIF, BMP, or JPEG file into the workspace, paste from your clipboard, or click one of the three geometric sample sprites.',
+  },
+  {
+    name: 'Select a pixel-preserving algorithm',
+    text: 'Keep Nearest-Neighbor active for razor-sharp integer grid blocks, or select Scale2x (EPX), Scale3x, or Eagle 2x to smooth 45-degree diagonal edges without adding new colors.',
+  },
+  {
+    name: 'Choose an integer multiplier or custom dimensions',
+    text: 'Pick a clean integer scale (2x to 16x) to prevent uneven pixel widths, or enter custom pixel dimensions with Aspect Lock and Snap to Integer.',
+  },
+  {
+    name: 'Inspect and export losslessly',
+    text: 'Verify every pixel boundary with the Before/After slider and Pixel Grid overlay, then download as lossless PNG or WebP or copy directly to your clipboard.',
+  },
+];
+
+const homeFaqs = [
+  {
+    question: 'What makes a dedicated pixel art scaler different from a standard image resizer?',
+    answer:
+      'Standard photo editors apply bilinear or bicubic interpolation by default, which averages adjacent color values and blurs crisp edges into muddy gradients. A dedicated pixel art scaler uses integer Nearest-Neighbor replication or deterministic neighborhood rules (Scale2x, Scale3x, Eagle 2x) so every output pixel preserves the exact original palette and sharp silhouettes.',
+  },
+  {
+    question: 'Does PixelFreeTools upload my sprites or tilesets to a remote server?',
+    answer:
+      'No. Every pixel operation executes 100% locally inside your browser using a pure TypeScript Web Worker over raw ImageData and Uint32Array buffers. Your images never leave your device memory.',
+  },
+  {
+    question: 'When should I pick Nearest-Neighbor instead of Scale2x, Scale3x, or Eagle 2x?',
+    answer:
+      'Choose Nearest-Neighbor whenever you want bit-exact square pixel blocks for game assets, UI icons, pixel fonts, or print posters. Choose Scale2x (EPX), Scale3x, or Eagle 2x when you want diagonal curves gently smoothed for high-resolution display showcases without introducing anti-aliased blur.',
+  },
+  {
+    question: 'Why does transparent artwork sometimes get dark outlines after resizing?',
+    answer:
+      'Dark halos happen when a resizer blends opaque edge pixels with transparent pixels whose hidden RGB channels are black (#000000). PixelFreeTools copies exact 32-bit RGBA values directly without weighted color averaging, preventing alpha premultiplication halos.',
+  },
+  {
+    question: 'What is the maximum output size supported by the tool?',
+    answer:
+      'You can upscale sprites and canvases up to 8192×8192 pixels, which is large enough for 4K wallpapers, multi-frame sprite sheets, and high-DPI 300 DPI print layouts.',
+  },
+];
+
+const featuredResolutions = getSpokesByHub('resolutions').slice(0, 6);
+const featuredAlgorithms = getSpokesByHub('algorithms').slice(0, 4);
+---
+
+<BaseLayout title={homeMeta.title} description={homeMeta.description} canonicalPath="/">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(webAppSchema())} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(
+        howToSchema({
+          name: 'How to Upscale Pixel Art Without Blur',
+          description: homeMeta.description,
+          url: '/',
+          steps: homeHowToSteps,
+        })
+      )}
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema(homeFaqs))} />
+  </Fragment>
+
+  <PixelScalerApp />
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <AdSlot id="home-below-tool" variant="leaderboard" />
+  </div>
+
+  <!-- Comprehensive Educational & Reference Sections -->
+  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-14">
+    <!-- Direct Answer & Core Mechanics -->
+    <div class="rounded-2xl border border-slate-800 bg-[#111827] p-6 sm:p-8">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="font-mono text-xs uppercase tracking-wider text-cyan-400">
+            Deterministic Pixel Scaling Architecture
+          </span>
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">
+            Why Integer Math &amp; Pure RGBA Buffers Matter
+          </h2>
+          <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
+            A low-resolution sprite drawn on a 16×16 or 32×32 canvas relies on intentional single-pixel clusters, hard silhouettes, and carefully tuned palettes. When resized in general-purpose graphics software with bilinear or bicubic filtering, weighted averages fabricate thousands of unintended mid-tone colors and semi-transparent halos.
+          </p>
+          <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
+            This pixel art scaler avoids weighted color blending entirely. Every algorithm operates directly on 32-bit packed integers (`Uint32Array`), guaranteeing zero color drift, strict preservation of `alpha = 0` transparency, and instant side-by-side verification.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 grid gap-3 sm:grid-cols-2">
+          <div class="rounded-xl border border-slate-800 bg-[#0B0F17] p-4">
+            <div class="font-mono text-xs text-cyan-400">01 / EXACT BLOCKS</div>
+            <div class="mt-1 font-semibold text-white">Nearest-Neighbor</div>
+            <p class="mt-1 text-xs text-slate-400">2×–16× integer scaling and aspect-locked custom targets with Snap to Integer.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-[#0B0F17] p-4">
+            <div class="font-mono text-xs text-emerald-400">02 / EDGE EXPANSION</div>
+            <div class="mt-1 font-semibold text-white">Scale2x &amp; Scale3x</div>
+            <p class="mt-1 text-xs text-slate-400">Neighborhood rules smooth diagonal staircases while keeping original palette colors.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-[#0B0F17] p-4">
+            <div class="font-mono text-xs text-cyan-400">03 / CORNER TRIADS</div>
+            <div class="mt-1 font-semibold text-white">Eagle 2x</div>
+            <p class="mt-1 text-xs text-slate-400">Rounds outward corners when three adjacent diagonal neighbors share one color.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-[#0B0F17] p-4">
+            <div class="font-mono text-xs text-emerald-400">04 / ZERO UPLOAD</div>
+            <div class="mt-1 font-semibold text-white">Web Worker Speed</div>
+            <p class="mt-1 text-xs text-slate-400">Off-thread client execution keeps the interface responsive up to 8192×8192.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Algorithm Comparison Table -->
+    <div>
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-5">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Pixel Scaling Algorithm Comparison</h2>
+          <p class="mt-1 text-sm text-slate-400">
+            Choose between crisp grid preservation and edge-aware diagonal smoothing.
+          </p>
+        </div>
+        <a href="/algorithms/" class="text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+          Explore all 8 algorithm guides →
+        </a>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-800 bg-[#111827]">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-slate-800 bg-[#0B0F17] text-xs font-mono uppercase text-slate-400">
+            <tr>
+              <th class="px-4 py-3">Algorithm</th>
+              <th class="px-4 py-3">Supported Multipliers</th>
+              <th class="px-4 py-3">New Colors Added?</th>
+              <th class="px-4 py-3">Alpha = 0 Preserved</th>
+              <th class="px-4 py-3">Best Use Case</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 text-slate-300">
+            <tr>
+              <td class="px-4 py-3 font-semibold text-white">
+                <a href="/algorithms/nearest-neighbor/" class="text-cyan-300 hover:underline">Nearest-Neighbor</a>
+              </td>
+              <td class="px-4 py-3 font-mono text-xs">2×–16×, Custom W×H</td>
+              <td class="px-4 py-3 text-emerald-400">No (0 added)</td>
+              <td class="px-4 py-3 text-emerald-400">100% Exact</td>
+              <td class="px-4 py-3">2D game engines, sprites, tilemaps, pixel fonts, print</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-white">
+                <a href="/algorithms/scale2x-epx/" class="text-cyan-300 hover:underline">Scale2x (EPX)</a>
+              </td>
+              <td class="px-4 py-3 font-mono text-xs">2×, 4×, 8×</td>
+              <td class="px-4 py-3 text-emerald-400">No (0 added)</td>
+              <td class="px-4 py-3 text-emerald-400">100% Exact</td>
+              <td class="px-4 py-3">Smooth diagonal character outlines &amp; retro display art</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-white">
+                <a href="/algorithms/scale3x/" class="text-cyan-300 hover:underline">Scale3x</a>
+              </td>
+              <td class="px-4 py-3 font-mono text-xs">3×, 9×</td>
+              <td class="px-4 py-3 text-emerald-400">No (0 added)</td>
+              <td class="px-4 py-3 text-emerald-400">100% Exact</td>
+              <td class="px-4 py-3">Odd-factor 3×/9× upscaling with subtle bevel softening</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-white">
+                <a href="/algorithms/eagle-2x/" class="text-cyan-300 hover:underline">Eagle 2x</a>
+              </td>
+              <td class="px-4 py-3 font-mono text-xs">2×, 4×</td>
+              <td class="px-4 py-3 text-emerald-400">No (0 added)</td>
+              <td class="px-4 py-3 text-emerald-400">100% Exact</td>
+              <td class="px-4 py-3">Organic silhouettes and rounded corner transitions</td>
+            </tr>
+            <tr class="bg-rose-950/10">
+              <td class="px-4 py-3 font-semibold text-slate-400">
+                <a href="/algorithms/bilinear-vs-nearest-neighbor/" class="text-rose-300 hover:underline">Bilinear / Bicubic (Avoid)</a>
+              </td>
+              <td class="px-4 py-3 font-mono text-xs">Any</td>
+              <td class="px-4 py-3 text-rose-400">Yes (Thousands)</td>
+              <td class="px-4 py-3 text-rose-400">Creates Halos</td>
+              <td class="px-4 py-3 text-slate-400">Photographs only — destroys crisp pixel grids</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <AdSlot id="home-mid-content" variant="leaderboard" />
+
+    <!-- Authority Hubs Explorer -->
+    <div>
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Pixel Art Knowledge Directory</h2>
+          <p class="mt-1 text-sm text-slate-400">
+            Deep technical documentation across algorithms, integer resolutions, image formats, glossary terms, and practical workflows.
+          </p>
+        </div>
+        <a href="/directory/" class="text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+          Open full filterable directory →
+        </a>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <a href="/algorithms/" class="group rounded-xl border border-slate-800 bg-[#111827] p-5 hover:border-cyan-400/60 transition-colors">
+          <span class="font-mono text-xs text-cyan-400">08 REFERENCE GUIDES</span>
+          <h3 class="mt-2 text-lg font-bold text-white group-hover:text-cyan-300">Scaling Algorithms</h3>
+          <p class="mt-1.5 text-sm text-slate-400">
+            Mathematical breakdowns of Nearest-Neighbor, Scale2x (EPX), Scale3x, Eagle 2x, Bilinear, and Bicubic mechanics.
+          </p>
+        </a>
+
+        <a href="/resolutions/" class="group rounded-xl border border-slate-800 bg-[#111827] p-5 hover:border-cyan-400/60 transition-colors">
+          <span class="font-mono text-xs text-emerald-400">14 CANVAS SPECS</span>
+          <h3 class="mt-2 text-lg font-bold text-white group-hover:text-cyan-300">Resolutions &amp; Integer Fit</h3>
+          <p class="mt-1.5 text-sm text-slate-400">
+            Exact aspect ratios, 720p/1080p/1440p/4K integer multipliers, and one-click tool presets from 8×8 to 640×360.
+          </p>
+        </a>
+
+        <a href="/glossary/" class="group rounded-xl border border-slate-800 bg-[#111827] p-5 hover:border-cyan-400/60 transition-colors">
+          <span class="font-mono text-xs text-cyan-400">15 TECHNICAL TERMS</span>
+          <h3 class="mt-2 text-lg font-bold text-white group-hover:text-cyan-300">Pixel Art Glossary</h3>
+          <p class="mt-1.5 text-sm text-slate-400">
+            Clear definitions for integer scaling, sub-pixel shimmer, alpha premultiplication, dithering, mixels, and texel snapping.
+          </p>
+        </a>
+
+        <a href="/formats/" class="group rounded-xl border border-slate-800 bg-[#111827] p-5 hover:border-cyan-400/60 transition-colors">
+          <span class="font-mono text-xs text-emerald-400">06 FORMAT GUIDES</span>
+          <h3 class="mt-2 text-lg font-bold text-white group-hover:text-cyan-300">Image Formats</h3>
+          <p class="mt-1.5 text-sm text-slate-400">
+            Compare PNG-8 vs PNG-24, lossless WebP, GIF palette limits, BMP, JPEG DCT damage, and vector tracing pitfalls.
+          </p>
+        </a>
+
+        <a href="/guides/" class="group rounded-xl border border-slate-800 bg-[#111827] p-5 hover:border-cyan-400/60 transition-colors">
+          <span class="font-mono text-xs text-cyan-400">10 WORKFLOW GUIDES</span>
+          <h3 class="mt-2 text-lg font-bold text-white group-hover:text-cyan-300">Practical Guides</h3>
+          <p class="mt-1.5 text-sm text-slate-400">
+            Solve blurry resizing, dark alpha halos, tilemap seams, 300 DPI poster printing, and social avatar compression.
+          </p>
+        </a>
+
+        <div class="rounded-xl border border-slate-800 bg-[#111827] p-5">
+          <span class="font-mono text-xs text-slate-400">QUICK JUMP PRESETS</span>
+          <h3 class="mt-2 text-lg font-bold text-white">Popular Canvas Sizes</h3>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {
+              featuredResolutions.map((res) => (
+                <a
+                  href={res.url}
+                  class="rounded border border-slate-700 bg-[#0B0F17] px-2.5 py-1 font-mono text-xs text-cyan-300 hover:border-cyan-400"
+                >
+                  {res.slug}
+                </a>
+              ))
+            }
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {
+              featuredAlgorithms.map((algo) => (
+                <a
+                  href={algo.url}
+                  class="text-xs text-slate-400 underline decoration-slate-700 hover:text-white"
+                >
+                  {algo.h1}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Home FAQ Section -->
+    <div class="border-t border-slate-800 pt-10">
+      <h2 class="text-2xl font-bold text-white">Frequently Asked Questions</h2>
+      <div class="mt-5 grid gap-4 md:grid-cols-2">
+        {
+          homeFaqs.map((faq) => (
+            <div class="rounded-xl border border-slate-800 bg-[#111827] p-5">
+              <h3 class="text-base font-semibold text-white">{faq.question}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">{faq.answer}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

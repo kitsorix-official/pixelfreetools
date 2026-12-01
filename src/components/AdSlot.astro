@@ -1,0 +1,36 @@
+---
+interface Props {
+  id: string;
+  variant?: 'leaderboard' | 'rectangle' | 'banner';
+}
+
+const { id, variant = 'leaderboard' } = Astro.props;
+
+const sizeClasses =
+  variant === 'rectangle'
+    ? 'h-[250px] min-h-[250px] max-w-[336px]'
+    : variant === 'banner'
+      ? 'h-[100px] min-h-[100px] sm:h-[90px] sm:min-h-[90px] w-full'
+      : 'h-[100px] min-h-[100px] md:h-[90px] md:min-h-[90px] w-full';
+---
+
+<aside
+  aria-label="Advertisement"
+  data-ad-slot={id}
+  class="my-6 flex w-full justify-center"
+>
+  <div
+    style="contain: layout size;"
+    class:list={[
+      'flex flex-col items-center justify-center overflow-hidden rounded-lg border border-slate-800 bg-[#111827]/70 px-4 text-center',
+      sizeClasses,
+    ]}
+  >
+    <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500">
+      Ad Placement Container · Reserved {variant === 'rectangle' ? '300×250' : '728×90'}
+    </span>
+    <span class="mt-1 text-xs text-slate-600">
+      Fixed-height layout reservation (CLS = 0.00)
+    </span>
+  </div>
+</aside>

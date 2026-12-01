@@ -1,0 +1,18 @@
+# PixelFreeTools
+
+> Free, browser-native pixel art scaler and authoritative pixel art engineering directory at https://pixelfreetools.top. Every scaling operation executes 100% client-side in pure TypeScript over raw RGBA buffers with zero server uploads and zero third-party image libraries.
+
+## Core Application
+- [Pixel Art Scaler](https://pixelfreetools.top/): Client-side Web Worker upscaler supporting Nearest-Neighbor (2x–16x and aspect-locked custom dimensions with Snap to Integer), Scale2x (EPX 2x/4x/8x), Scale3x (3x/9x), and Eagle 2x (2x/4x) up to 8192x8192, with split comparison slider, pixel grid overlay, live palette swatches, and lossless PNG/WebP export.
+
+## Authoritative Directory Hubs
+- [Master Directory](https://pixelfreetools.top/directory/): Filterable index of all 53+ technical reference articles across five hubs.
+- [Scaling Algorithms Hub](https://pixelfreetools.top/algorithms/): Mathematical specifications for Nearest-Neighbor, Scale2x (EPX), Scale3x, Eagle 2x, Bilinear vs. Nearest-Neighbor, Bicubic blur mechanics, Integer vs. Fractional scaling, and Edge-preserving smoothing.
+- [Resolutions & Integer Scaling Hub](https://pixelfreetools.top/resolutions/): Native grid specifications, aspect ratios, tile breakdowns, and exact integer display multipliers (720p, 1080p, 1440p, 4K) for 8x8, 16x16, 24x24, 32x32, 48x48, 64x64, 128x128, 256x256, 160x144, 256x224, 320x180, 320x240, 480x270, and 640x360.
+- [Pixel Art Glossary](https://pixelfreetools.top/glossary/): Technical definitions for Integer Scaling, Sub-Pixel Shimmer, Alpha Premultiplication, Color Quantization, Indexed Palette, Dithering, Sprite Sheet Padding, Texel Snapping, Anti-Aliasing, Banding, Mixels, Pixel Aspect Ratio, Chroma Key Transparency, Mipmapping, and Lossless Compression.
+- [Image Formats Hub](https://pixelfreetools.top/formats/): Lossless and lossy comparisons covering PNG-8 vs. PNG-24, Lossless WebP vs. PNG, JPEG 8x8 DCT damage, Indexed GIF limits, Uncompressed BMP, and Raster Scaling vs. Vector Tracing.
+- [Workflow Guides Hub](https://pixelfreetools.top/guides/): Step-by-step guides for fixing blurry resizing, configuring 2D game engine sprite scaling, 300 DPI print upscaling, preventing transparent alpha dark halos, crisp pixel fonts, fixing tilemap seams, social avatar sizing, palette preservation, downscaling to a pixel grid, and choosing hard-edge vs. diagonal smoothing.
+
+## Trust & Transparency
+- [About PixelFreeTools](https://pixelfreetools.top/about/): Engineering overview and client-side processing architecture.
+- [Privacy & Client-Side Processing](https://pixelfreetools.top/privacy/): Zero-upload guarantee and fixed-height ad placement disclosure.

@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from 'astro:content';
+import SpokeLayout from '@/components/SpokeLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('formats');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+
+<SpokeLayout
+  title={d.title}
+  h1={d.h1}
+  description={d.description}
+  primaryKeyword={d.primaryKeyword}
+  directAnswer={d.directAnswer}
+  keyTakeaways={d.keyTakeaways}
+  hubName="Formats"
+  hubUrl="/formats/"
+  currentUrl={`/formats/${entry.id}/`}
+  diagramType={d.diagramType}
+  diagramCaption={`${d.h1} format behavior on pixel art`}
+  relatedSlugs={d.relatedSlugs}
+  faqs={d.faqs}
+  updatedAt={d.updatedAt}
+>
+  <div slot="specs" class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="rounded-xl border border-slate-800 bg-[#111827] p-4">
+      <div class="font-mono text-[11px] uppercase text-slate-500">Format Scope</div>
+      <div class="mt-1 font-mono text-sm font-bold text-white">{d.extension}</div>
+    </div>
+    <div class="rounded-xl border border-slate-800 bg-[#111827] p-4">
+      <div class="font-mono text-[11px] uppercase text-slate-500">Compression</div>
+      <div class="mt-1 font-mono text-sm font-bold capitalize text-cyan-300">{d.compressionType}</div>
+    </div>
+    <div class="rounded-xl border border-slate-800 bg-[#111827] p-4">
+      <div class="font-mono text-[11px] uppercase text-slate-500">Transparency</div>
+      <div class="mt-1 text-xs font-semibold text-slate-200">{d.supportsAlpha}</div>
+    </div>
+    <div class="rounded-xl border border-slate-800 bg-[#111827] p-4">
+      <div class="font-mono text-[11px] uppercase text-slate-500">Color Depth</div>
+      <div class="mt-1 text-xs font-semibold text-emerald-300">{d.maxColors}</div>
+    </div>
+  </div>
+
+  <Content />
+</SpokeLayout>

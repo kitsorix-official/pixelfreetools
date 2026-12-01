@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import SpokeLayout from '@/components/SpokeLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('glossary');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+
+<SpokeLayout
+  title={d.title}
+  h1={d.h1}
+  description={d.description}
+  primaryKeyword={d.primaryKeyword}
+  directAnswer={d.directAnswer}
+  keyTakeaways={d.keyTakeaways}
+  hubName="Glossary"
+  hubUrl="/glossary/"
+  currentUrl={`/glossary/${entry.id}/`}
+  diagramType={d.diagramType}
+  diagramCaption={`${d.term} technical pixel-grid illustration`}
+  relatedSlugs={d.relatedSlugs}
+  faqs={d.faqs}
+  updatedAt={d.updatedAt}
+  definedTerm={{ term: d.term, shortDefinition: d.shortDefinition }}
+>
+  <div slot="specs" class="mt-6 grid gap-3 sm:grid-cols-2">
+    <div class="rounded-xl border border-slate-800 bg-[#111827] p-4">
+      <div class="font-mono text-[11px] uppercase text-slate-500">Domain Category</div>
+      <div class="mt-1 font-mono text-sm font-bold capitalize text-emerald-400">{d.category}</div>
+    </div>
+    {d.formulaOrRule && (
+      <div class="rounded-xl border border-slate-800 bg-[#111827] p-4">
+        <div class="font-mono text-[11px] uppercase text-slate-500">Core Rule / Formula</div>
+        <div class="mt-1 font-mono text-sm font-bold text-cyan-300">{d.formulaOrRule}</div>
+      </div>
+    )}
+  </div>
+
+  <Content />
+</SpokeLayout>

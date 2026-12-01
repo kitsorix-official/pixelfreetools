@@ -1,0 +1,31 @@
+---
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="mb-5 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+  {
+    items.map((item, idx) => (
+      <>
+        {idx > 0 && <span aria-hidden="true" class="text-slate-600">/</span>}
+        {item.href ? (
+          <a href={item.href} class="hover:text-cyan-300 transition-colors">
+            {item.label}
+          </a>
+        ) : (
+          <span class="text-slate-200 font-medium" aria-current="page">
+            {item.label}
+          </span>
+        )}
+      </>
+    ))
+  }
+</nav>

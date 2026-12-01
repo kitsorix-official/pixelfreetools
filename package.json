@@ -1,13 +1,26 @@
 {
   "name": "pixelfreetools",
-  "version": "1.0.0",
+  "type": "module",
+  "version": "2.0.0",
   "private": true,
-  "description": "PixelScale Studio static site",
+  "description": "PixelFreeTools — Free Online Pixel Art Scaler and Authoritative Pixel Art Directory",
   "scripts": {
-    "build:css": "tailwindcss -c tailwind.config.js -i src/input.css -o tailwind.css --minify",
-    "watch:css": "tailwindcss -c tailwind.config.js -i src/input.css -o tailwind.css --watch"
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 XDG_CONFIG_HOME=/tmp astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 XDG_CONFIG_HOME=/tmp astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 XDG_CONFIG_HOME=/tmp astro preview",
+    "check": "ASTRO_TELEMETRY_DISABLED=1 XDG_CONFIG_HOME=/tmp astro check",
+    "test": "vitest run",
+    "audit:site": "node scripts/audit-site.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.7.0",
+    "tailwindcss": "^4.1.0"
   },
   "devDependencies": {
-    "tailwindcss": "^3.4.17"
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
   }
 }

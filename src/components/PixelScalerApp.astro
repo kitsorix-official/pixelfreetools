@@ -1,0 +1,363 @@
+---
+import { SAMPLE_SPRITES } from '@/lib/sample-sprites';
+---
+
+<section
+  id="scaler-workspace"
+  aria-label="Pixel Art Scaler Workspace"
+  class="mx-auto max-w-7xl px-4 pt-6 pb-8 sm:px-6"
+>
+  <!-- Studio Header Bar -->
+  <div class="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+    <div>
+      <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-mono text-emerald-300">
+        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+        100% Client-Side · Zero Server Uploads · Max 8192×8192
+      </div>
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        Pixel Art Scaler
+      </h1>
+      <p class="mt-1.5 max-w-2xl text-sm text-slate-400 sm:text-base">
+        Upscale sprites, tilesets, and retro canvases with exact integer Nearest-Neighbor, Scale2x (EPX), Scale3x, or Eagle 2x directly inside your browser.
+      </p>
+    </div>
+
+    <!-- Sample Sprite Quick Loaders -->
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-xs font-mono uppercase tracking-wider text-slate-500 mr-1">Samples:</span>
+      {
+        SAMPLE_SPRITES.map((sprite) => (
+          <button
+            type="button"
+            data-sample-id={sprite.id}
+            class="sample-btn rounded-lg border border-slate-700 bg-[#111827] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-cyan-400 hover:text-cyan-300 transition-colors cursor-pointer"
+          >
+            {sprite.label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Main Studio Grid -->
+  <div class="grid gap-5 lg:grid-cols-12">
+    <!-- Left Control Panel -->
+    <aside class="lg:col-span-4 space-y-4">
+      <!-- Upload / Dropzone -->
+      <div
+        id="drop-zone"
+        tabindex="0"
+        role="button"
+        aria-label="Upload pixel art image by clicking, dragging and dropping, or pasting"
+        class="group relative flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-[#111827] p-5 text-center transition-colors hover:border-cyan-400 focus:border-cyan-400 focus:outline-none cursor-pointer"
+      >
+        <input
+          id="file-input"
+          type="file"
+          accept="image/png,image/webp,image/gif,image/bmp,image/jpeg"
+          class="sr-only"
+        />
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700 bg-[#0B0F17] text-cyan-400 group-hover:border-cyan-500/50">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5m0 0l5 5m-5-5v12" />
+          </svg>
+        </div>
+        <p class="mt-2.5 text-sm font-semibold text-white">
+          Drop sprite, click to browse, or <kbd class="rounded border border-slate-700 bg-[#0B0F17] px-1.5 py-0.5 font-mono text-[11px] text-cyan-300">Ctrl/Cmd+V</kbd>
+        </p>
+        <p class="mt-1 text-xs text-slate-400">
+          PNG, WebP, GIF (frame 1), BMP, JPEG
+        </p>
+      </div>
+
+      <!-- Algorithm Selection -->
+      <div class="rounded-xl border border-slate-800 bg-[#111827] p-4 space-y-4">
+        <div>
+          <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
+            Scaling Algorithm
+          </label>
+          <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Scaling algorithm">
+            <button type="button" data-algo="nearest" class="algo-btn rounded-lg border border-cyan-400 bg-cyan-500/15 px-3 py-2 text-left text-xs font-semibold text-cyan-200 cursor-pointer">
+              <div>Nearest-Neighbor</div>
+              <div class="mt-0.5 font-normal text-[11px] text-cyan-300/80">Hard-edge exact</div>
+            </button>
+            <button type="button" data-algo="scale2x" class="algo-btn rounded-lg border border-slate-700 bg-[#0B0F17] px-3 py-2 text-left text-xs font-semibold text-slate-200 hover:border-slate-500 cursor-pointer">
+              <div>Scale2x (EPX)</div>
+              <div class="mt-0.5 font-normal text-[11px] text-slate-400">Edge smoothing 2×/4×/8×</div>
+            </button>
+            <button type="button" data-algo="scale3x" class="algo-btn rounded-lg border border-slate-700 bg-[#0B0F17] px-3 py-2 text-left text-xs font-semibold text-slate-200 hover:border-slate-500 cursor-pointer">
+              <div>Scale3x</div>
+              <div class="mt-0.5 font-normal text-[11px] text-slate-400">3×3 matrix 3×/9×</div>
+            </button>
+            <button type="button" data-algo="eagle" class="algo-btn rounded-lg border border-slate-700 bg-[#0B0F17] px-3 py-2 text-left text-xs font-semibold text-slate-200 hover:border-slate-500 cursor-pointer">
+              <div>Eagle 2x</div>
+              <div class="mt-0.5 font-normal text-[11px] text-slate-400">Corner triad 2×/4×</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Integer Scale Buttons -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Scale Multiplier</span>
+            <span id="active-scale-badge" class="font-mono text-xs font-semibold text-emerald-400">4×</span>
+          </div>
+          <div id="scale-buttons" class="flex min-h-[28px] flex-wrap gap-1.5">
+            <!-- Populated dynamically by scaler-app.ts -->
+          </div>
+        </div>
+
+        <!-- Custom Dimensions (Nearest-Neighbor) -->
+        <div id="custom-dim-panel" class="border-t border-slate-800 pt-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Custom Target (Nearest)</span>
+            <label class="inline-flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
+              <input id="aspect-lock" type="checkbox" checked class="accent-cyan-400 rounded" />
+              Lock Aspect
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="custom-w" class="block text-[11px] text-slate-400 mb-1">Width (px)</label>
+              <input
+                id="custom-w"
+                type="number"
+                min="1"
+                max="8192"
+                class="w-full rounded-md border border-slate-700 bg-[#0B0F17] px-2.5 py-1.5 font-mono text-xs text-white focus:border-cyan-400 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="custom-h" class="block text-[11px] text-slate-400 mb-1">Height (px)</label>
+              <input
+                id="custom-h"
+                type="number"
+                min="1"
+                max="8192"
+                class="w-full rounded-md border border-slate-700 bg-[#0B0F17] px-2.5 py-1.5 font-mono text-xs text-white focus:border-cyan-400 focus:outline-none"
+              />
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button
+              id="apply-custom-btn"
+              type="button"
+              class="flex-1 rounded-md border border-cyan-500/40 bg-cyan-500/15 px-3 py-1.5 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/25 cursor-pointer"
+            >
+              Apply Size
+            </button>
+            <button
+              id="snap-integer-btn"
+              type="button"
+              class="flex-1 rounded-md border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/25 cursor-pointer"
+            >
+              Snap to Integer
+            </button>
+          </div>
+        </div>
+
+        <!-- Status / Error Message -->
+        <p id="scaler-status" role="status" class="hidden rounded-lg border px-3 py-2 text-xs"></p>
+      </div>
+
+      <!-- Export Actions -->
+      <div class="rounded-xl border border-slate-800 bg-[#111827] p-4 space-y-2.5">
+        <div class="text-xs font-mono uppercase tracking-wider text-slate-400">Lossless Export</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            id="download-png-btn"
+            type="button"
+            class="rounded-lg bg-cyan-500 px-3 py-2 text-xs font-bold text-slate-950 hover:bg-cyan-400 transition-colors cursor-pointer"
+          >
+            Download PNG
+          </button>
+          <button
+            id="download-webp-btn"
+            type="button"
+            class="rounded-lg border border-emerald-500/50 bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-300 hover:bg-emerald-500/25 transition-colors cursor-pointer"
+          >
+            Download WebP
+          </button>
+        </div>
+        <button
+          id="copy-clipboard-btn"
+          type="button"
+          class="w-full rounded-lg border border-slate-700 bg-[#0B0F17] px-3 py-2 text-xs font-semibold text-slate-200 hover:border-cyan-400 hover:text-cyan-300 transition-colors cursor-pointer"
+        >
+          Copy PNG to Clipboard
+        </button>
+      </div>
+    </aside>
+
+    <!-- Right Inspection Canvas & Telemetry -->
+    <div class="lg:col-span-8 flex flex-col gap-4">
+      <!-- Viewport Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#111827] px-4 py-2.5">
+        <!-- View Mode -->
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs font-mono text-slate-500 mr-1">View:</span>
+          <button
+            id="mode-slider-btn"
+            type="button"
+            class="rounded-md border border-cyan-400 bg-cyan-500/15 px-2.5 py-1 text-xs font-semibold text-cyan-200 cursor-pointer"
+          >
+            Split Slider
+          </button>
+          <button
+            id="mode-side-btn"
+            type="button"
+            class="rounded-md border border-slate-700 bg-[#0B0F17] px-2.5 py-1 text-xs font-semibold text-slate-300 hover:border-slate-500 cursor-pointer"
+          >
+            Side-by-Side
+          </button>
+        </div>
+
+        <!-- Zoom Controls -->
+        <div class="flex items-center gap-1">
+          <span class="text-xs font-mono text-slate-500 mr-1">Zoom:</span>
+          {
+            ['fit', '1', '2', '4'].map((z) => (
+              <button
+                type="button"
+                data-zoom={z}
+                class:list={[
+                  'zoom-btn rounded-md border px-2 py-1 font-mono text-xs cursor-pointer',
+                  z === 'fit'
+                    ? 'border-cyan-400 bg-cyan-500/15 text-cyan-200 font-semibold'
+                    : 'border-slate-700 bg-[#0B0F17] text-slate-300 hover:border-slate-500',
+                ]}
+              >
+                {z === 'fit' ? 'Fit' : `${Number(z) * 100}%`}
+              </button>
+            ))
+          }
+        </div>
+
+        <!-- Grid & Backdrop -->
+        <div class="flex items-center gap-2">
+          <button
+            id="grid-toggle-btn"
+            type="button"
+            aria-pressed="false"
+            class="rounded-md border border-slate-700 bg-[#0B0F17] px-2.5 py-1 text-xs font-medium text-slate-300 hover:border-cyan-400 cursor-pointer"
+          >
+            Pixel Grid: Off
+          </button>
+          <select
+            id="backdrop-select"
+            aria-label="Canvas backdrop"
+            class="rounded-md border border-slate-700 bg-[#0B0F17] px-2 py-1 text-xs text-slate-200 focus:border-cyan-400 focus:outline-none"
+          >
+            <option value="checker-dark">Dark Checker</option>
+            <option value="checker-light">Light Checker</option>
+            <option value="solid-dark">Solid Dark</option>
+            <option value="solid-white">Solid White</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Canvas Inspection Stage -->
+      <div class="rounded-xl border border-slate-800 bg-[#111827] p-3">
+        <!-- Split Slider View -->
+        <div id="split-stage-wrap" class="space-y-3">
+          <div
+            id="split-stage"
+            class="checker-dark relative flex h-[380px] sm:h-[440px] w-full items-center justify-center overflow-auto rounded-lg border border-slate-800 select-none"
+          >
+            <div id="split-frame" class="relative inline-block shrink-0 w-[352px] h-[352px] sm:w-[412px] sm:h-[412px]">
+              <canvas id="after-canvas" class="pixelated block"></canvas>
+              <div
+                id="before-clip"
+                class="absolute inset-0 overflow-hidden"
+                style="clip-path: inset(0 50% 0 0);"
+              >
+                <canvas id="before-canvas" class="pixelated block"></canvas>
+              </div>
+              <canvas
+                id="grid-overlay-canvas"
+                class="pointer-events-none absolute inset-0 hidden"
+              ></canvas>
+              <div
+                id="split-divider"
+                class="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)]"
+                style="left: 50%;"
+              >
+                <div class="absolute top-1/2 -left-3 -translate-y-1/2 flex h-6 w-6 items-center justify-center rounded-full border border-cyan-300 bg-[#0B0F17] text-[10px] font-bold text-cyan-300">
+                  ⇄
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 px-1">
+            <span class="font-mono text-[11px] text-slate-400">Before</span>
+            <input
+              id="split-range"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Before and after comparison split position"
+              class="flex-1 accent-cyan-400 cursor-ew-resize"
+            />
+            <span class="font-mono text-[11px] text-cyan-300">After</span>
+          </div>
+        </div>
+
+        <!-- Side-by-Side View -->
+        <div id="side-stage-wrap" class="hidden grid gap-3 sm:grid-cols-2">
+          <div class="flex flex-col rounded-lg border border-slate-800 bg-[#0B0F17] p-2">
+            <span class="mb-1.5 font-mono text-[11px] text-slate-400">Original (Nearest Preview)</span>
+            <div id="side-before-box" class="checker-dark flex h-[340px] items-center justify-center overflow-auto rounded">
+              <canvas id="side-before-canvas" class="pixelated block"></canvas>
+            </div>
+          </div>
+          <div class="flex flex-col rounded-lg border border-slate-800 bg-[#0B0F17] p-2">
+            <span class="mb-1.5 font-mono text-[11px] text-cyan-300">Scaled Output</span>
+            <div id="side-after-box" class="checker-dark flex h-[340px] items-center justify-center overflow-auto rounded">
+              <canvas id="side-after-canvas" class="pixelated block"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Telemetry & Live Palette Swatches -->
+      <div class="rounded-xl border border-slate-800 bg-[#111827] p-4 space-y-3">
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 text-xs">
+          <div class="rounded-lg border border-slate-800 bg-[#0B0F17] px-3 py-2">
+            <div class="font-mono text-[10px] uppercase text-slate-500">Input Size</div>
+            <div id="stat-input-size" class="mt-0.5 font-mono text-sm font-bold text-white">16×16</div>
+          </div>
+          <div class="rounded-lg border border-slate-800 bg-[#0B0F17] px-3 py-2">
+            <div class="font-mono text-[10px] uppercase text-slate-500">Output Size</div>
+            <div id="stat-output-size" class="mt-0.5 font-mono text-sm font-bold text-cyan-300">64×64</div>
+          </div>
+          <div class="rounded-lg border border-slate-800 bg-[#0B0F17] px-3 py-2">
+            <div class="font-mono text-[10px] uppercase text-slate-500">Unique Colors</div>
+            <div id="stat-colors" class="mt-0.5 font-mono text-sm font-bold text-emerald-300">—</div>
+          </div>
+          <div class="rounded-lg border border-slate-800 bg-[#0B0F17] px-3 py-2">
+            <div class="font-mono text-[10px] uppercase text-slate-500">Render Time</div>
+            <div id="stat-time" class="mt-0.5 font-mono text-sm font-bold text-slate-200">—</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono uppercase tracking-wider text-slate-400">
+              Detected Palette (Click swatch to copy hex)
+            </span>
+            <span id="swatch-copy-feedback" class="text-xs font-mono text-emerald-400"></span>
+          </div>
+          <div id="palette-swatches" class="flex min-h-[68px] content-start flex-wrap gap-1.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/scaler-app';
+</script>
