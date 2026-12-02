@@ -11,8 +11,6 @@ on:
       - 'src/lib/**'
       - 'src/data/**'
       - 'public/**'
-      - 'scripts/indexnow.mjs'
-      - '.github/workflows/indexnow.yml'
   workflow_dispatch:
     inputs:
       urls:
@@ -34,10 +32,10 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
