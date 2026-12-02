@@ -88,6 +88,7 @@ npm run preview
 | `npm run check` | Run Astro/TypeScript diagnostics |
 | `npm test` | Run the Vitest scaling-engine tests |
 | `npm run audit:site` | Audit `dist/` for SEO, noindex, sitemap, JSON-LD, CSP, and broken-link issues |
+| `npm run indexnow` | Submit `dist/sitemap.xml` URLs to IndexNow (run `npm run build` first) |
 
 The recommended pre-deploy check is:
 
@@ -107,7 +108,8 @@ npm run check && npm run build && npm run audit:site && npm test
 │   ├── llms.txt            # Machine-readable site summary
 │   └── robots.txt          # Crawler rules + sitemap reference
 ├── scripts/
-│   └── audit-site.mjs      # Post-build content/SEO/security audit
+│   ├── audit-site.mjs      # Post-build content/SEO/security audit
+│   └── indexnow.mjs        # Post-deploy IndexNow URL submission
 ├── src/
 │   ├── components/         # Shared Astro UI (layout pieces, diagrams, ad slots)
 │   ├── content/            # Markdown collections: algorithms, resolutions, glossary, formats, guides
@@ -163,6 +165,7 @@ No server adapter or runtime is required.
 - `sitemap.xml` is generated as a **single file** by `src/integrations/sitemap.mjs`.
 - Only `404.html` is `noindex`; every other page is indexable and included in the sitemap.
 - `robots.txt` allows normal crawlers, blocks Internet Archive / Wayback Machine bots, and points to the sitemap.
+- IndexNow is configured with the public key file `public/b0d361d108fc4dbfa1a20439c02dcb36.txt`. Run `npm run build && npm run indexnow` to submit sitemap URLs, or let the `IndexNow` GitHub Action submit them after a production deploy.
 - Client scripts are emitted as external modules so the strict `script-src 'self'` CSP can be enforced.
 - JSON-LD is serialized with `serializeJsonLd()` to prevent `</script>` breakout.
 - No source maps, secrets, API routes, or third-party scripts are shipped in `dist/`.
