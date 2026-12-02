@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import AdSlot from '@/components/AdSlot.astro';
 import { getAllSpokes, getHubById, HUB_LABELS } from '@/lib/topic-helpers';
-import { breadcrumbSchema, collectionPageSchema } from '@/lib/schema-ld';
+import { breadcrumbSchema, collectionPageSchema, serializeJsonLd } from '@/lib/schema-ld';
 
 const meta = getHubById('directory')!;
 const spokes = getAllSpokes();
@@ -13,10 +13,10 @@ const crumbs = [{ label: 'Pixel Art Scaler', href: '/' }, { label: 'Directory' }
 
 <BaseLayout title={meta.title} description={meta.description} canonicalPath="/directory/">
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema(crumbs))} />
+    <script type="application/ld+json" set:html={serializeJsonLd(breadcrumbSchema(crumbs))} />
     <script
       type="application/ld+json"
-      set:html={JSON.stringify(
+      set:html={serializeJsonLd(
         collectionPageSchema({
           name: meta.h1,
           description: meta.description,
@@ -125,55 +125,7 @@ const crumbs = [{ label: 'Pixel Art Scaler', href: '/' }, { label: 'Directory' }
     </div>
   </div>
 
-  <script is:inline>
-    (function () {
-      const filterBtns = Array.from(document.querySelectorAll('.dir-filter-btn'));
-      const searchInput = document.getElementById('dir-search');
-      const sections = Array.from(document.querySelectorAll('[data-hub-section]'));
-      const cards = Array.from(document.querySelectorAll('.dir-card'));
-
-      let activeHub = 'all';
-      let query = '';
-
-      function applyFilter() {
-        for (const card of cards) {
-          const hub = card.getAttribute('data-hub');
-          const text = card.getAttribute('data-search') || '';
-          const matchHub = activeHub === 'all' || hub === activeHub;
-          const matchQuery = !query || text.includes(query);
-          card.classList.toggle('hidden', !(matchHub && matchQuery));
-        }
-
-        for (const sec of sections) {
-          const secHub = sec.getAttribute('data-hub-section');
-          const visibleCards = sec.querySelectorAll('.dir-card:not(.hidden)').length;
-          const matchHub = activeHub === 'all' || secHub === activeHub;
-          sec.classList.toggle('hidden', !(matchHub && visibleCards > 0));
-        }
-      }
-
-      for (const btn of filterBtns) {
-        btn.addEventListener('click', function () {
-          activeHub = btn.getAttribute('data-filter') || 'all';
-          for (const b of filterBtns) {
-            const on = b === btn;
-            b.classList.toggle('border-cyan-400', on);
-            b.classList.toggle('bg-cyan-500/15', on);
-            b.classList.toggle('text-cyan-200', on);
-            b.classList.toggle('border-slate-700', !on);
-            b.classList.toggle('bg-[#111827]', !on);
-            b.classList.toggle('text-slate-300', !on);
-          }
-          applyFilter();
-        });
-      }
-
-      if (searchInput) {
-        searchInput.addEventListener('input', function () {
-          query = searchInput.value.trim().toLowerCase();
-          applyFilter();
-        });
-      }
-    })();
+  <script>
+    import '@/scripts/directory-filters';
   </script>
 </BaseLayout>

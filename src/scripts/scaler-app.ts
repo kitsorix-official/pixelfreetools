@@ -30,6 +30,8 @@ const ALGO_SCALES: Record<ScalingAlgorithm, number[]> = {
   eagle: [2, 4],
 };
 
+const MAX_INPUT_FILE_BYTES = 25 * 1024 * 1024;
+
 function generateCalibrationSprite(width: number, height: number): PixelBuffer {
   const safeW = Math.min(Math.max(1, width), 1024);
   const safeH = Math.min(Math.max(1, height), 1024);
@@ -476,28 +478,47 @@ function initScalerApp(): void {
   }
 
   async function loadImageFromBlob(blob: Blob, name: string): Promise<void> {
+    if (blob.size > MAX_INPUT_FILE_BYTES) {
+      showStatus('Image file is too large. Choose a file under 25 MB.', true);
+      return;
+    }
+
     try {
       const bitmap = await createImageBitmap(blob);
-      const canvas = document.createElement('canvas');
-      canvas.width = bitmap.width;
-      canvas.height = bitmap.height;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) throw new Error('Canvas 2D unavailable');
-      ctx.drawImage(bitmap, 0, 0);
-      const imgData = ctx.getImageData(0, 0, bitmap.width, bitmap.height);
-      bitmap.close();
+      try {
+        if (bitmap.width > MAX_OUTPUT_DIMENSION || bitmap.height > MAX_OUTPUT_DIMENSION) {
+          throw new Error(
+            `Source image ${bitmap.width}×${bitmap.height} exceeds the ${MAX_OUTPUT_DIMENSION}×${MAX_OUTPUT_DIMENSION} safety limit.`
+          );
+        }
 
-      state.source = {
-        width: imgData.width,
-        height: imgData.height,
-        data: imgData.data,
-      };
-      state.sourceName = name.replace(/\.[^.]+$/, '') || 'sprite';
-      state.customWidth = null;
-      state.customHeight = null;
-      await runScaleJob();
-    } catch {
-      showStatus('Could not decode image. Use PNG, WebP, GIF, BMP, or JPEG.', true);
+        const canvas = document.createElement('canvas');
+        canvas.width = bitmap.width;
+        canvas.height = bitmap.height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Canvas 2D unavailable');
+        ctx.drawImage(bitmap, 0, 0);
+        const imgData = ctx.getImageData(0, 0, bitmap.width, bitmap.height);
+
+        state.source = {
+          width: imgData.width,
+          height: imgData.height,
+          data: imgData.data,
+        };
+        state.sourceName = name.replace(/\.[^.]+$/, '') || 'sprite';
+        state.customWidth = null;
+        state.customHeight = null;
+        await runScaleJob();
+      } finally {
+        bitmap.close();
+      }
+    } catch (err) {
+      showStatus(
+        err instanceof Error
+          ? err.message
+          : 'Could not decode image. Use PNG, WebP, GIF, BMP, or JPEG.',
+        true
+      );
     }
   }
 

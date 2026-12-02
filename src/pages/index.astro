@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PixelScalerApp from '@/components/PixelScalerApp.astro';
 import AdSlot from '@/components/AdSlot.astro';
 import { getHubById, getSpokesByHub } from '@/lib/topic-helpers';
-import { faqSchema, howToSchema, webAppSchema } from '@/lib/schema-ld';
+import { faqSchema, howToSchema, serializeJsonLd, webAppSchema } from '@/lib/schema-ld';
 
 const homeMeta = getHubById('home')!;
 
@@ -60,10 +60,10 @@ const featuredAlgorithms = getSpokesByHub('algorithms').slice(0, 4);
 
 <BaseLayout title={homeMeta.title} description={homeMeta.description} canonicalPath="/">
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(webAppSchema())} />
+    <script type="application/ld+json" set:html={serializeJsonLd(webAppSchema())} />
     <script
       type="application/ld+json"
-      set:html={JSON.stringify(
+      set:html={serializeJsonLd(
         howToSchema({
           name: 'How to Upscale Pixel Art Without Blur',
           description: homeMeta.description,
@@ -72,7 +72,7 @@ const featuredAlgorithms = getSpokesByHub('algorithms').slice(0, 4);
         })
       )}
     />
-    <script type="application/ld+json" set:html={JSON.stringify(faqSchema(homeFaqs))} />
+    <script type="application/ld+json" set:html={serializeJsonLd(faqSchema(homeFaqs))} />
   </Fragment>
 
   <PixelScalerApp />

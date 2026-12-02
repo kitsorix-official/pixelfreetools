@@ -117,6 +117,41 @@ function main() {
     }
   }
 
+  // Verify the single sitemap exists, covers every indexable page, and has no stale URLs.
+  let sitemapUrlCount = 0;
+  let noindexPageCount = 0;
+  const sitemapPath = path.join(DIST_DIR, 'sitemap.xml');
+  if (!fs.existsSync(sitemapPath)) {
+    errors.push('[MISSING SITEMAP] dist/sitemap.xml not found');
+  } else {
+    const sitemap = fs.readFileSync(sitemapPath, 'utf8');
+    const sitemapRoutes = new Set();
+    const locRegex = /<loc>([^<]+)<\/loc>/g;
+    let locMatch;
+    while ((locMatch = locRegex.exec(sitemap)) !== null) {
+      sitemapRoutes.add(decodeURIComponent(new URL(locMatch[1]).pathname));
+    }
+    sitemapUrlCount = sitemapRoutes.size;
+
+    for (const route of validRoutes) {
+      if (route !== '/404.html' && !sitemapRoutes.has(route)) {
+        errors.push(`[SITEMAP MISSING ROUTE] ${route} is missing from sitemap.xml`);
+      }
+    }
+    for (const route of sitemapRoutes) {
+      if (!validRoutes.has(route)) {
+        errors.push(`[SITEMAP STALE ROUTE] ${route} is in sitemap.xml but no page exists`);
+      }
+    }
+  }
+  for (const file of allFiles) {
+    if (/^sitemap-(?:index|\d+)\.xml$/.test(path.basename(file))) {
+      errors.push(
+        `[LEGACY SITEMAP] ${path.relative(DIST_DIR, file)} should not exist; only sitemap.xml is allowed`
+      );
+    }
+  }
+
   // 1. Check forbidden brand/trademark terms across all HTML, robots.txt, llms.txt
   for (const file of textAssets) {
     const raw = fs.readFileSync(file, 'utf8');
@@ -146,10 +181,48 @@ function main() {
     const title = extractMatch(/<title>([\s\S]*?)<\/title>/i, html);
     const h1 = extractMatch(/<h1[^>]*>([\s\S]*?)<\/h1>/i, html).replace(/<[^>]+>/g, '').trim();
     const canonical = extractMatch(/<link\s+rel="canonical"\s+href="([^"]+)"/i, html);
+    const robots = extractMatch(
+      /<meta\s+name=["']robots["']\s+content=["']([^"']*)["']/i,
+      html
+    ).toLowerCase();
+    const isNoindex = robots.includes('noindex');
 
     if (!title) errors.push(`[MISSING TITLE] ${route}`);
     if (!h1) errors.push(`[MISSING H1] ${route}`);
     if (!canonical) errors.push(`[MISSING CANONICAL] ${route}`);
+
+    // Only the 404 page should be excluded from indexing.
+    if (route === '/404.html') {
+      if (!isNoindex) errors.push('[MISSING NOINDEX] /404.html must be noindex');
+      else noindexPageCount++;
+    } else if (isNoindex) {
+      errors.push(`[UNEXPECTED NOINDEX] ${route} must be indexable`);
+    }
+
+    // Keep the strict script-src 'self' CSP valid: only external scripts and JSON-LD data blocks.
+    const scriptTagRegex = /<script\b([^>]*)>/gi;
+    let scriptMatch;
+    while ((scriptMatch = scriptTagRegex.exec(html)) !== null) {
+      const attrs = scriptMatch[1];
+      const isJsonLd = /type=["']application\/ld\+json["']/i.test(attrs);
+      const hasSrc = /\bsrc=["'][^"']+["']/i.test(attrs);
+      if (!isJsonLd && !hasSrc) {
+        errors.push(
+          `[INLINE SCRIPT] ${route} contains an inline script; use an external module for CSP`
+        );
+      }
+    }
+
+    const jsonLdRegex =
+      /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+    let jsonLdMatch;
+    while ((jsonLdMatch = jsonLdRegex.exec(html)) !== null) {
+      try {
+        JSON.parse(jsonLdMatch[1]);
+      } catch {
+        errors.push(`[INVALID JSON-LD] ${route} contains malformed or unescaped JSON-LD`);
+      }
+    }
 
     if (seenTitles.has(title)) {
       errors.push(`[DUPLICATE TITLE] "${title}" on ${route} and ${seenTitles.get(title)}`);
@@ -199,7 +272,7 @@ function main() {
       if (
         target.startsWith('/_astro/') ||
         target === '/favicon.svg' ||
-        target === '/sitemap-index.xml' ||
+        target === '/sitemap.xml' ||
         target === '/llms.txt' ||
         target === '/robots.txt'
       ) {
@@ -241,6 +314,8 @@ function main() {
   console.log(`\nAUDIT PASSED!`);
   console.log(` - HTML routes checked: ${htmlFiles.length} (${non404Count} indexable pages)`);
   console.log(` - Unique titles/H1s/canonicals: ${seenTitles.size}`);
+  console.log(` - Sitemap URLs (single sitemap.xml): ${sitemapUrlCount}`);
+  console.log(` - Noindex pages: ${noindexPageCount} (404 only)`);
   console.log(` - Unique primary keywords in topic-map.json: ${kwSet.size}`);
   console.log(` - Forbidden brand terms: 0`);
   console.log(` - Thin pages (< 220 words): 0`);

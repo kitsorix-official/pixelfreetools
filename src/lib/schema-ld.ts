@@ -2,6 +2,22 @@ import type { Crumb } from '@/components/Breadcrumbs.astro';
 
 const SITE_URL = 'https://pixelfreetools.top';
 
+/**
+ * Serializes JSON-LD for embedding inside a <script> element.
+ * Escaping `<`, `>`, and `&` prevents a `</script>` sequence in content
+ * from closing the tag early.
+ */
+export function serializeJsonLd(value: unknown): string {
+  const json = JSON.stringify(value);
+  if (json === undefined) return 'null';
+  return json
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
 export function breadcrumbSchema(items: Crumb[]) {
   return {
     '@context': 'https://schema.org',

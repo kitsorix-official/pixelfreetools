@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import { getHubById } from '@/lib/topic-helpers';
-import { breadcrumbSchema } from '@/lib/schema-ld';
+import { breadcrumbSchema, serializeJsonLd } from '@/lib/schema-ld';
 
 const meta = getHubById('privacy')!;
 const crumbs = [{ label: 'Pixel Art Scaler', href: '/' }, { label: 'Privacy Policy' }];
@@ -10,7 +10,7 @@ const crumbs = [{ label: 'Pixel Art Scaler', href: '/' }, { label: 'Privacy Poli
 
 <BaseLayout title={meta.title} description={meta.description} canonicalPath="/privacy/">
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema(crumbs))} />
+    <script type="application/ld+json" set:html={serializeJsonLd(breadcrumbSchema(crumbs))} />
   </Fragment>
 
   <article class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12 space-y-6">

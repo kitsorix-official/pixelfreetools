@@ -5,7 +5,7 @@ import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import AdSlot from '@/components/AdSlot.astro';
 import { getHubById } from '@/lib/topic-helpers';
 import { computeIntegerFits } from '@/lib/resolution-math';
-import { breadcrumbSchema, collectionPageSchema } from '@/lib/schema-ld';
+import { breadcrumbSchema, collectionPageSchema, serializeJsonLd } from '@/lib/schema-ld';
 
 const hub = getHubById('resolutions')!;
 const entries = (await getCollection('resolutions')).sort(
@@ -16,10 +16,10 @@ const crumbs = [{ label: 'Pixel Art Scaler', href: '/' }, { label: 'Resolutions'
 
 <BaseLayout title={hub.title} description={hub.description} canonicalPath="/resolutions/">
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema(crumbs))} />
+    <script type="application/ld+json" set:html={serializeJsonLd(breadcrumbSchema(crumbs))} />
     <script
       type="application/ld+json"
-      set:html={JSON.stringify(
+      set:html={serializeJsonLd(
         collectionPageSchema({
           name: hub.h1,
           description: hub.description,

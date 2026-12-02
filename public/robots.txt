@@ -1,4 +1,16 @@
+# PixelFreeTools robots.txt
+
 User-agent: *
 Allow: /
 
-Sitemap: https://pixelfreetools.top/sitemap-index.xml
+# Block Internet Archive / Wayback Machine archival crawlers.
+User-agent: ia_archiver
+Disallow: /
+
+User-agent: ia_archiver-web.archive.org
+Disallow: /
+
+User-agent: archive.org_bot
+Disallow: /
+
+Sitemap: https://pixelfreetools.top/sitemap.xml

@@ -10,6 +10,7 @@ import {
   definedTermSchema,
   faqSchema,
   howToSchema,
+  serializeJsonLd,
 } from '@/lib/schema-ld';
 
 interface Props {
@@ -100,7 +101,7 @@ if (howToSteps && howToSteps.length > 0) {
 <BaseLayout title={title} description={description} canonicalPath={currentUrl} ogType="article">
   <Fragment slot="head">
     {jsonLdBlocks.map((block) => (
-      <script type="application/ld+json" set:html={JSON.stringify(block)} />
+      <script type="application/ld+json" set:html={serializeJsonLd(block)} />
     ))}
   </Fragment>
 
