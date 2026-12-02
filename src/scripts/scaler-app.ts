@@ -6,6 +6,7 @@ import {
   type ScaleOptions,
   type ScalingAlgorithm,
 } from '@/lib/pixel-math';
+import { readImageDimensions } from '@/lib/image-dimensions';
 import { generateSampleSprite } from '@/lib/sample-sprites';
 
 interface AppState {
@@ -31,6 +32,16 @@ const ALGO_SCALES: Record<ScalingAlgorithm, number[]> = {
 };
 
 const MAX_INPUT_FILE_BYTES = 25 * 1024 * 1024;
+
+/** Keeps download filenames predictable even when the source name is hostile. */
+function sanitizeFileName(name: string): string {
+  const cleaned = name
+    .normalize('NFKD')
+    .replace(/[^\w.-]+/g, '-')
+    .replace(/^[.-]+|[.-]+$/g, '')
+    .slice(0, 80);
+  return cleaned || 'sprite';
+}
 
 function generateCalibrationSprite(width: number, height: number): PixelBuffer {
   const safeW = Math.min(Math.max(1, width), 1024);
@@ -219,7 +230,7 @@ function initScalerApp(): void {
     if (!scales.includes(state.scale) && state.customWidth === null) {
       state.scale = scales[0];
     }
-    scaleButtonsWrap.innerHTML = '';
+    scaleButtonsWrap.replaceChildren();
     for (const s of scales) {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -356,7 +367,7 @@ function initScalerApp(): void {
     const info = extractPaletteInfo(state.output);
     statColors.textContent = `${info.uniqueColors}${info.hasTransparency ? ' + α' : ''}`;
 
-    paletteSwatches.innerHTML = '';
+    paletteSwatches.replaceChildren();
     for (const hex of info.swatches) {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -364,7 +375,12 @@ function initScalerApp(): void {
       btn.ariaLabel = `Copy color ${hex}`;
       btn.className =
         'flex items-center gap-1.5 rounded border border-slate-700 bg-[#0B0F17] px-2 py-1 font-mono text-[11px] text-slate-300 hover:border-cyan-400 cursor-pointer';
-      btn.innerHTML = `<span class="h-3 w-3 rounded-sm border border-white/20" style="background:${hex}"></span><span>${hex}</span>`;
+      const swatch = document.createElement('span');
+      swatch.className = 'h-3 w-3 rounded-sm border border-white/20';
+      swatch.style.background = hex;
+      const label = document.createElement('span');
+      label.textContent = hex;
+      btn.replaceChildren(swatch, label);
       btn.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(hex);
@@ -484,8 +500,27 @@ function initScalerApp(): void {
     }
 
     try {
+      const buffer = await blob.arrayBuffer();
+      const dimensions = readImageDimensions(buffer);
+      if (!dimensions || dimensions.width < 1 || dimensions.height < 1) {
+        showStatus('Unsupported or malformed image. Use PNG, WebP, GIF, BMP, or JPEG.', true);
+        return;
+      }
+      if (
+        dimensions.width > MAX_OUTPUT_DIMENSION ||
+        dimensions.height > MAX_OUTPUT_DIMENSION
+      ) {
+        showStatus(
+          `Source image ${dimensions.width}×${dimensions.height} exceeds the ${MAX_OUTPUT_DIMENSION}×${MAX_OUTPUT_DIMENSION} safety limit.`,
+          true
+        );
+        return;
+      }
+
       const bitmap = await createImageBitmap(blob);
       try {
+        // Defense in depth: the header check above can be spoofed, so re-check
+        // the decoder's reported dimensions before allocating any pixel buffers.
         if (bitmap.width > MAX_OUTPUT_DIMENSION || bitmap.height > MAX_OUTPUT_DIMENSION) {
           throw new Error(
             `Source image ${bitmap.width}×${bitmap.height} exceeds the ${MAX_OUTPUT_DIMENSION}×${MAX_OUTPUT_DIMENSION} safety limit.`
@@ -505,7 +540,7 @@ function initScalerApp(): void {
           height: imgData.height,
           data: imgData.data,
         };
-        state.sourceName = name.replace(/\.[^.]+$/, '') || 'sprite';
+        state.sourceName = sanitizeFileName(name.replace(/\.[^.]+$/, ''));
         state.customWidth = null;
         state.customHeight = null;
         await runScaleJob();
@@ -741,7 +776,7 @@ function initScalerApp(): void {
       const a = document.createElement('a');
       a.href = url;
       const suffix = state.output ? `${state.output.width}x${state.output.height}` : `${state.scale}x`;
-      a.download = `${state.sourceName}-${state.algorithm}-${suffix}.${ext}`;
+      a.download = `${sanitizeFileName(state.sourceName)}-${state.algorithm}-${suffix}.${ext}`;
       document.body.appendChild(a);
       a.click();
       a.remove();

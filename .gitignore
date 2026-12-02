@@ -3,3 +3,12 @@ dist/
 .astro/
 .DS_Store
 *.log
+
+# Local secrets and tooling state
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.wrangler/
+*.pem
+*.key
